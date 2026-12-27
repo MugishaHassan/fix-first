@@ -2,7 +2,7 @@
 
 **Fix one mistake. Then see your grade.**
 
-![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She corrects one mistake, and the grade opens.](pictures/6-three-seconds.gif)
+![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She corrects one mistake on a phone, and the grade opens. Then she finds the other one.](pictures/6-three-seconds.gif)
 
 It's easy to look at the grade and skip the comments. Fix First puts the grade last. On each paper, the teacher writes one comment, and four signs from a card of codes instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens. It also works with only a blackboard.
 
@@ -26,7 +26,7 @@ She corrects her mistake, writes what went wrong, and does the new question. She
 
 `js/board.js` makes the board and the teacher's list for any test with number answers. Steps of 11 notice every single wrong digit, every pair of neighbouring digits swapped, and every slip of 1 to 10. In 6,000 lines for the board, the usual mistake never left a grade either (`node tests/measure.js board`). Another wrong answer can still leave something that looks like a grade, about 1 time in 11.
 
-The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9. For a test out of 10, at least 4 grades are always possible.
+The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9, and a sensible guess at the price still leaves 5, 6 and 7. For a test out of 10, at least 4 grades are always possible.
 
 ## Where it stands
 

@@ -151,7 +151,7 @@
         r ? el('p', {}, help ? 'An open star means you\u2019re still working on it, and your teacher will know to help. You can type your code again and have another go.' : r.kind === 'done' ? 'A filled star means you fixed it and got another one right.' : 'The tick means you fixed it.') : '',
         !help && d.mark < test.total && rest.length ? more : ''),
       el('p', { class: 'actions' }, el('button', { class: 'btn', type: 'button', onclick: askCode }, 'Next student'),
-        r && FF.oneMore(test.id, test.questions[d.question - 1], Sums) ? el('button', { class: 'btn plain', type: 'button', onclick: (e) => keep(test.questions[d.question - 1], e.target) }, 'This is my phone. Ask me again next time') : ''));
+        r && FF.oneMore(test.id, test.questions[d.question - 1], Sums) ? el('button', { class: 'btn plain', type: 'button', onclick: (e) => keep(test.questions[d.question - 1], e.target) }, 'This is my phone. Test me on this next time') : ''));
     circle.open(gradeText(d.mark, test.total));
     app.focus({ preventScroll: true });
   }
