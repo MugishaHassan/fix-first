@@ -16,13 +16,17 @@ The teacher's side is one printed card. Find the grade, go across to the mistake
 
 ![The teacher's code card.](pictures/4-one-card-for-the-teacher.png)
 
-## No phones? The right answer is the key
+## No phones? A blackboard is enough
 
-The teacher writes the grade plus the answer to a new question, 6 + 56 = 62. The question is on the board: *An $80 bag is 30% off. What do you pay?* The student corrects the mistake, does the new question, gets 56 and takes it away. What's left is the grade. The teacher's page makes the board and the list of numbers for any test with number answers.
+The teacher writes a number from a list where the grade goes: the answer to a new question plus 11 times the grade. For Amina that's 56 + 66 = 122. The new question is on the board: *An $80 bag is 30% off. What do you pay?*
 
-![On the board: an $80 bag is 30% off, what do you pay? Check: the digits add up to 11. On the paper: 62. 62 minus 56 leaves 6. With the old mistake, 12 is left, and nobody gets 12 out of 10.](pictures/5-no-phones-needed.png)
+She corrects her mistake, writes what went wrong, and does the new question. She takes her answer away from the number, 122 − 56 = 66, and two matching digits are her grade: 6. If she makes the old mistake, 72 is left, so she looks again. At the end of the lesson the answers go on the board, so everyone gets their grade.
 
-In 6,400 questions for the board, neither the usual mistake nor a slip of up to 8 ever left something that could be a grade (`node tests/measure.js board`).
+![On the board: an $80 bag is 30% off, what do you pay? On the paper: 122. 122 minus 56 leaves 66, two matching digits, so the grade is 6. With the old mistake, 122 minus 50 leaves 72.](pictures/5-no-phones-needed.png)
+
+`js/board.js` makes the board and the teacher's list for any test with number answers. Steps of 11 notice every single wrong digit, every swapped pair and every slip of 1 to 10. In 6,000 lines for the board, the usual mistake never left a grade either (`node tests/measure.js board`). Another wrong answer can still leave something that looks like a grade, about 1 time in 11.
+
+The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 10. For a test out of 10, at least 4 grades are always possible.
 
 ## Where it stands
 

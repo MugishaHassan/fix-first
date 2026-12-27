@@ -89,25 +89,28 @@
     </div>
   </section>
   <section class="gap stack" id="board-part" aria-labelledby="h-board">
-    <h2 id="h-board">No phones in class? The right answer is the key</h2>
-    <p class="no-print">Instead of a code, write the grade plus the answer to a new question. The student corrects the mistake, does the new question, and takes the answer away. What's left is the grade. You need a board and a pen, and nothing else.</p>
+    <h2 id="h-board">No phones in class? A blackboard is enough</h2>
+    <p class="no-print">Instead of a code, write a number from this list. The student corrects the mistake, does a new question from the board, and takes the answer away. What's left is the grade, twice: 66 means 6. After a wrong answer, something else is left.</p>
     <p class="no-print" id="board-said" role="status"></p>
     <div class="two" id="board-both">
       <div class="board stack" id="board">
         <h3 id="board-title"></h3>
         <ol class="rules">
-          <li>Correct the mistake on your paper.</li>
+          <li>Correct the mistake on your paper. Beside it, write what went wrong.</li>
           <li>Find that question's number here, and do the new one.</li>
-          <li>Does your answer pass the check? Take it away from the number on your paper. What's left is your grade.</li>
-          <li>Beside your correction, write &#9733; and what went wrong. Still stuck? Write &#9734;, and your teacher will help.</li>
+          <li id="board-take"></li>
+          <li id="board-else"></li>
+          <li>Got your grade? Draw &#9733;. Still stuck? Draw &#9734; and ask. The answers go up at the end.</li>
         </ol>
         <ol class="lines" id="board-lines"></ol>
       </div>
       <div class="sheet stack" id="board-key">
         <h3>Keep this list to yourself</h3>
-        <p>Find the question you marked. Write the grade plus this number where the grade goes. If there's nothing to fix, just write the grade.</p>
-        <div class="scroll"><table><thead><tr><th scope="col">Question to fix</th><th scope="col">Write the grade plus</th><th scope="col" id="board-eg"></th></tr></thead><tbody id="board-keys"></tbody></table></div>
-        <p class="note">Everyone with the same question gets the same new one, so a friend can pass the answer on, and two friends can see who got more. Codes and phones don't have that problem.</p>
+        <p>Find the grade, go across to the mistake you marked, and write that number where the grade goes. If there's nothing to fix, just write the grade.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Numbers for the board"><table class="card"><thead id="board-head"></thead><tbody id="board-keys"></tbody></table></div>
+        <p>At the end of the lesson, write the answers on the board, so everyone gets their grade.</p>
+        <p class="note" id="board-off"></p>
+        <p class="note">Everyone with the same mistake gets the same new question, so a friend can pass the answer on, and two friends can see who got more. The number alone gives a rough idea of the grade. Codes and phones don't have these problems.</p>
       </div>
     </div>
     <p class="actions no-print" id="board-do"><button class="btn" type="button" id="print-board">Print both pages</button><button class="btn plain" type="button" id="board-again">Change the new questions</button></p>

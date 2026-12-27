@@ -41,21 +41,29 @@ if (part === 'words') (async () => {          // word questions other people wro
 })();
 
 /* The board, for classes without phones: node tests/measure.js board
-   For many tests, does the usual mistake, or a slip of up to 8, ever leave something that can be a grade? */
-if (process.argv[2] === 'board') {
-  const Board = require('../js/board.js'), FF = require('../js/core.js'), Sums = require('../js/sums.js');
-  const plain = ['48 \u2212 19', '503 \u2212 278', '67 + 58', '248 + 375', '7 \u00d7 8', '46 \u00d7 7', '34 \u00d7 26', '3 + 4 \u00d7 5', '(8 + 4) \u00d7 3', '1/2 + 1/4', '2/3 \u2212 1/6', '2/3 \u00d7 3/5', '2.5 + 1.75', 'Solve 3x + 5 = 20', 'Solve 4x = 48'];
-  const words = [['A $50 bag is 20% off. What do you pay?', '50 \u2212 50 \u00d7 20 \u00f7 100'], ['3 hours at 40 mph. How far?', '3 \u00d7 40'], ['A box holds 12 eggs. How many eggs are in 15 boxes?', '12 \u00d7 15'], ['What is 15% of 60?', '60 \u00d7 15 \u00f7 100'], ['There are 24 boys and 18 girls. How many children?', '24 + 18']];
-  let made = 0, missing = 0, usual = 0, slips = 0, shown = 0;
-  for (const total of [10, 20, 50, 100]) for (let c = 0; c < 80; c++) {
-    const t = { id: 'class' + c, title: '', total, questions: [...plain.map((ask) => ({ ask, answer: Sums.equation(ask) || Sums.solve(ask) })), ...words.map(([ask, answer]) => ({ ask, answer }))] };
-    for (const l of Board.board(t, FF.sealTest(t, Sums), FF, Sums)) {
-      if (l.why) { missing++; continue; }
-      made++;
-      const opens = (w) => { if (Board.addUp(w) !== l.check) return false; return Math.abs(w - l.key) <= total; };
-      for (const w of Board.usual({ ask: l.ask, sum: '' }, Sums).map(Board.digits).filter(Boolean)) { usual++; if (opens(Number(w) + l.then)) shown++; }
-      for (let by = -8; by <= 8; by++) if (by) { slips++; if (opens(l.key + by)) shown++; }
+   For many tests: does the usual mistake, a slip of 1 to 10, one wrong digit or two swapped digits ever leave a grade?
+   And how many grades are still possible for someone who only sees the number and knows how long the answer is? */
+if (part === 'board') {
+  const Board = require('../js/board.js');
+  const plain = ['48 \u2212 19', '503 \u2212 278', '67 + 58', '248 + 375', '7 \u00d7 8', '46 \u00d7 7', '34 \u00d7 26', '3 + 4 \u00d7 5', '(8 + 4) \u00d7 3', '1/2 + 1/4', '2/3 \u2212 1/6', '2/3 \u00d7 3/5', '2.5 + 1.75', '0.3 \u00d7 0.2', 'Solve 3x + 5 = 20', 'Solve 4x = 48'];
+  const words = [['A $50 bag is 20% off. What do you pay?', '50 \u2212 50 \u00d7 20 \u00f7 100'], ['3 hours at 40 mph. How far?', '3 \u00d7 40'], ['A box holds 12 eggs. How many eggs are in 15 boxes?', '12 \u00d7 15'], ['What is 15% of 60?', '60 \u00d7 15 \u00f7 100']];
+  for (const total of [10, 20, 100]) {
+    let made = 0, missing = 0, one = 0, usual = 0, typed = 0, shown = 0, fewest = Infinity;
+    for (let c = 0; c < 100; c++) {
+      const t = { id: 'class' + c, title: '', total, questions: [...plain.map((ask) => ({ ask, answer: Sums.equation(ask) || Sums.solve(ask) })), ...words.map(([ask, answer]) => ({ ask, answer }))] };
+      for (const l of Board.board(t, FF.sealTest(t, Sums), FF, Sums)) {
+        if (l.why) { missing++; continue; }
+        made++; if (l.asks.length === 1) one++;
+        const k = String(l.key), wrong = new Set(), left = (w) => { const d = w - l.key; return d % 11 === 0 && Math.abs(d) / 11 <= total; };
+        let mixes = [[]]; l.asks.forEach((ask, i) => { const e = [l.answers[i], ...Board.usual({ ask, sum: '' }, Sums)]; mixes = mixes.flatMap((m) => e.map((x) => [...m, x])); });
+        for (const m of mixes.slice(1)) { const d = m.map((x) => Board.read(x, l.places)); usual++; if (!d.includes(null) && left(Number(d.join('')))) shown++; }
+        for (let by = -10; by <= 10; by++) if (by) wrong.add(l.key + by);
+        for (let i = 0; i < k.length; i++) for (let d = 0; d < 10; d++) if (String(d) !== k[i]) wrong.add(Number(k.slice(0, i) + d + k.slice(i + 1)));
+        for (let i = 0; i + 1 < k.length; i++) if (k[i] !== k[i + 1]) wrong.add(Number(k.slice(0, i) + k[i + 1] + k[i] + k.slice(i + 2)));
+        for (const w of wrong) { typed++; if (left(w)) shown++; }
+        for (let g = 0; g <= total; g++) fewest = Math.min(fewest, Board.couldBe(Board.onPaper(g, l), k.length, total).length);
+      }
     }
+    console.log(`Out of ${total}: ${made} lines for the board (${one} with one new question), ${missing} left out. ${usual} usual mistakes and ${typed} slips and typing mistakes: ${shown} of them left a grade. From the number alone, at least ${fewest} grades are possible.`);
   }
-  console.log(`${made} questions for the board, ${missing} left out. ${usual} usual mistakes and ${slips} small slips tried. ${shown} of them showed a grade.`);
 }

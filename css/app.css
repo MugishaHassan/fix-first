@@ -162,7 +162,7 @@ details > summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
 .card th, .card td { text-align: center; border: 1px solid var(--edge); padding: 0.25rem 0.6rem; white-space: nowrap; }
 .card td { font: 700 1.05rem/1.45 Andika, Verdana, sans-serif; color: var(--red); letter-spacing: 0.08em; }
 .card tbody th { position: sticky; left: 0; background: #fff; font-size: 1.15rem; }
-.scroll:has(.card) { max-height: 30rem; overflow: auto; border: 1px solid var(--edge); background: #fff; }
+.scroll:has(.card) { max-height: 34rem; overflow: auto; border: 1px solid var(--edge); background: #fff; }
 .check { display: inline-flex; gap: 0.6rem; align-items: center; min-height: 2.9rem; font-weight: 700; }
 .check input { width: 1.5rem; height: 1.5rem; min-height: 0; accent-color: var(--blue); }
 output { display: block; min-height: 2.9rem; min-width: 7rem; }
@@ -177,13 +177,14 @@ output { display: block; min-height: 2.9rem; min-width: 7rem; }
 .board .rules li + li { margin-top: 0.35rem; }
 .board .lines { margin: 1.25rem 0 0; padding: 1rem 0 0 1.4rem; border-top: 2px dashed #8ba197; }
 .board .lines li + li { margin-top: 0.8rem; }
-.board .lines b { font: 400 1.45rem/1.2 "Patrick Hand", cursive; }
+.board .lines b { display: block; font: 400 1.45rem/1.2 "Patrick Hand", cursive; }
+#board-keys .end th, #board-keys .end td { border-top: 3px solid var(--ink); color: var(--ink); letter-spacing: 0; }
 .check-line { display: block; color: #ffe45c; }
 .chalk { font: 400 1.6rem/1.25 "Patrick Hand", cursive; }
 .on-paper .board { padding-bottom: 4.5rem; }
 .on-paper .sheet { width: min(24rem, 90%); margin: -3rem 0 0 auto; position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 1.25rem; }
-.on-paper .grade { width: 8.5rem; height: 5rem; grid-row: span 2; } .on-paper .grade .red { font-size: 3.2rem; } .on-paper .blue { font-size: 2rem; white-space: nowrap; }
-@media (max-width: 30rem) { .on-paper .grade { width: 6.5rem; height: 4.2rem; } .on-paper .grade .red { font-size: 2.6rem; } .on-paper .blue { font-size: 1.7rem; } }
+.on-paper .grade { width: 8.5rem; height: 5rem; grid-row: span 2; } .on-paper .grade .red { font-size: 2.9rem; } .on-paper .blue { font-size: 2rem; white-space: nowrap; }
+@media (max-width: 30rem) { .on-paper .grade { width: 6.5rem; height: 4.2rem; } .on-paper .grade .red { font-size: 2.3rem; } .on-paper .blue { font-size: 1.5rem; } }
 .on-paper .old { opacity: 0.6; text-decoration-color: var(--red); }
 @media (min-width: 60rem) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
 

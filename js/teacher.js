@@ -142,16 +142,21 @@
   }
 
   /* ---- the board: for classes without phones ---- */
-  const WHY = { words: 'the answer is in words', second: 'it has no second question', trap: 'the usual mistake would pass the check' };
+  const WHY = { words: 'its answer is in words', second: 'it has no second question', trap: 'the usual mistake could still show a grade', short: 'its answer is too short to hide a grade' };
   function drawBoard() {
-    const lines = Board.board(t, FF.sealTest(t, Sums), FF, Sums), ready = lines.filter((l, i) => t.questions[i].ask.trim() && t.questions[i].answer.trim()), any = ready.some((l) => l.key), eg = Math.min(t.total, t.example ? ex.mark : Math.ceil(t.total * 0.6));
-    $('#board-both').hidden = $('#board-do').hidden = !any;
-    $('#board-said').textContent = any ? '' : 'Your new questions appear here when the test above has questions with answers.';
-    if (!any) return;
+    const lines = Board.board(t, FF.sealTest(t, Sums), FF, Sums).filter((l, i) => t.questions[i].ask.trim() && t.questions[i].answer.trim()), on = lines.filter((l) => l.key), off = lines.filter((l) => !l.key);
+    $('#board-both').hidden = $('#board-do').hidden = !on.length;
+    $('#board-said').textContent = on.length ? '' : 'Your new questions appear here when the test above has questions with answers.';
+    if (!on.length) return;
+    const twice = t.total <= 10 && !t.half, eg = t.total > 7 ? 7 : Math.max(1, t.total - 1), grades = []; for (let g = 0; g <= t.total; g += t.half ? 0.5 : 1) grades.push(g);
     $('#board-title').textContent = t.title.trim() || 'Your test';
-    $('#board-eg').textContent = 'So a ' + eg + ' becomes';
-    $('#board-lines').replaceChildren(...ready.filter((l) => l.key).map((l) => el('li', { value: String(l.n) }, el('b', {}, l.ask), l.then ? ' Then add ' + l.then + ' to your answer.' : '', l.note ? ' ' + l.note : '', el('span', { class: 'check-line' }, 'Check: the digits add up to ' + l.check + '.'))));
-    $('#board-keys').replaceChildren(...ready.map((l) => el('tr', {}, el('th', { scope: 'row' }, String(l.n)), l.key ? [el('td', {}, String(l.key)), el('td', {}, String(eg + l.key))] : el('td', { colspan: '2' }, 'Not on the board: ' + WHY[l.why] + '.'))));
+    $('#board-take').textContent = 'Take your answer away from the red number' + (twice ? '. Two matching digits are your grade: ' + eg * 11 + ' means ' + eg + (t.total === 10 ? ', and 110 means 10.' : '.') : ', and divide what\u2019s left by 11. That\u2019s your grade.');
+    $('#board-else').textContent = (twice ? 'Something else is left?' : t.half ? 'Not a whole or a half number?' : 'It doesn\u2019t divide evenly?') + ' Then your answer isn\u2019t right yet. Look again.';
+    $('#board-lines').replaceChildren(...on.map((l) => el('li', { value: String(l.n) }, l.asks.map((ask) => el('b', {}, ask)), l.note ? el('span', { class: 'check-line' }, l.note) : null)));
+    $('#board-head').replaceChildren(el('tr', {}, el('th', { scope: 'col' }, 'Grade'), on.map((l) => el('th', { scope: 'col' }, 'Fix ' + l.n))));
+    $('#board-keys').replaceChildren(...grades.map((g) => el('tr', {}, el('th', { scope: 'row' }, String(g)), on.map((l) => el('td', {}, String(Board.onPaper(g, l)))))),
+      el('tr', { class: 'end' }, el('th', { scope: 'row' }, 'Answer'), on.map((l) => el('td', {}, l.answers.join(' and ')))));
+    $('#board-off').textContent = off.length ? 'Not on the board: ' + off.map((l) => 'question ' + l.n + ' (' + WHY[l.why] + ')').join(', ') + '. You can write your own second question for ' + (off.length > 1 ? 'them' : 'it') + ' above.' : '';
   }
 
   function drawAll() { $('#title').value = t.title; $('#total').value = t.total; save(); drawCard(); drawQuestions(); share(); }
