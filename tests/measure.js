@@ -61,7 +61,7 @@ if (part === 'board') {
         for (let i = 0; i < k.length; i++) for (let d = 0; d < 10; d++) if (String(d) !== k[i]) wrong.add(Number(k.slice(0, i) + d + k.slice(i + 1)));
         for (let i = 0; i + 1 < k.length; i++) if (k[i] !== k[i + 1]) wrong.add(Number(k.slice(0, i) + k[i + 1] + k[i] + k.slice(i + 2)));
         for (const w of wrong) { typed++; if (left(w)) shown++; }
-        for (let g = 0; g <= total; g++) fewest = Math.min(fewest, Board.couldBe(Board.onPaper(g, l), k.length, total).length);
+        for (let g = 0; g < total; g++) fewest = Math.min(fewest, Board.couldBe(Board.onPaper(g, l), k.length, total).length);
       }
     }
     console.log(`Out of ${total}: ${made} lines for the board (${one} with one new question), ${missing} left out. ${usual} usual mistakes and ${typed} slips and typing mistakes: ${shown} of them left a grade. From the number alone, at least ${fewest} grades are possible.`);

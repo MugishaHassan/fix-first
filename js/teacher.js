@@ -1,4 +1,4 @@
-/* Teacher page: one card of codes for every test, and one link per test. Saved on this device only. */
+/* Teacher page: a card of codes and a link for each test. Saved on this device only. */
 (function () {
   'use strict';
   const { $, el, store, copy } = window.UI;
@@ -19,7 +19,11 @@
   }
   const old = fromPrivateLink() || store.get('teacher3', null);
   let t = old && old.id !== ex.id ? { ...example(), example: false, ...old } : example();
-  const cardName = () => 'Card ' + (FF.hash('card ' + t.id, 3)[0] % 900 + 100);
+  const cardName = () => 'Card ' + (FF.hash('card ' + t.id, 3)[0] % 900 + 100) + (t.title.trim() && !t.keep ? ' for \u201c' + t.title.trim() + '\u201d' : '');
+  function nameCard() {
+    document.querySelectorAll('.card-name').forEach((x) => { x.textContent = cardName(); });
+    $('#card-next').textContent = t.keep ? 'Make all your tests on this device, so they match this card.' : 'The next test gets a new card, so students can\u2019t learn what a code means.';
+  }
   t.questions = t.questions.map(pickFields);
   let shareUrl = '';
   const save = () => { store.set('teacher3', t); $('#example-text').hidden = !t.example; $('#start-new').textContent = t.example ? 'Start my own test' : 'Start the next test'; };
@@ -38,8 +42,8 @@
     $('#look-mark').max = t.top; $('#look-mark').step = t.half ? '0.5' : '1';
     const last = t.questions.length;
     $('#pile').placeholder = [Math.max(0, t.top - 4) + ' ' + Math.min(3, last), 'Aisha ' + Math.max(0, t.top - 2) + ' 1', t.top].join('\n');
-    document.querySelectorAll('.card-name').forEach((x) => { x.textContent = cardName(); });
-    $('#top').value = t.top; $('#cols').value = t.cols; $('#half').checked = t.half; $('#pairs').checked = t.pairs; $('#top').max = $('#total').max = most();
+    nameCard();
+    $('#top').value = t.top; $('#cols').value = t.cols; $('#half').checked = t.half; $('#pairs').checked = t.pairs; $('#keep').checked = !!t.keep; $('#top').max = $('#total').max = most();
     look(); drawLabels();
   }
   function look() {
@@ -177,6 +181,7 @@
   $('#cols').addEventListener('change', (e) => { const n = whole(e, 1, FF.MAX_QUESTIONS); if (n) t.cols = Math.max(n, t.questions.length); save(); drawCard(); });
   $('#half').addEventListener('change', (e) => { if (t.printed && !window.confirm('Codes on the card you printed will stop matching. Change it anyway?')) { e.target.checked = t.half; return; } t.printed = false; t.half = e.target.checked; t.top = Math.min(t.top, most()); t.total = Math.min(t.total, most()); $('#total').value = t.total; save(); drawCard(); share(); });
   $('#pairs').addEventListener('change', (e) => { t.pairs = e.target.checked; save(); drawCard(); });
+  $('#keep').addEventListener('change', (e) => { t.keep = e.target.checked; save(); nameCard(); });
   $('#new-card').addEventListener('click', () => {
     if (!window.confirm('Make a new card? Codes from the old card, and links you already sent, will stop matching.')) return;
     t.id = FF.newId(); t.printed = false; drawAll();
@@ -190,7 +195,7 @@
   $('#pile').addEventListener('input', drawLabels);
   $('#print-labels').addEventListener('click', () => { if (!drawLabels()) return $('#pile').focus(); document.body.classList.remove('only-board'); document.body.classList.add('only-labels'); window.print(); });
   addEventListener('afterprint', () => document.body.classList.remove('only-labels', 'only-board'));
-  $('#title').addEventListener('input', (e) => { t.title = e.target.value; save(); share(); });
+  $('#title').addEventListener('input', (e) => { t.title = e.target.value; save(); nameCard(); share(); });
   $('#total').addEventListener('input', (e) => { const n = whole(e, 1, most()); if (!n) return; t.total = n; if (n > t.top || !t.ownTop) { t.top = n; drawCard(); } save(); share(); });
   $('#add-question').addEventListener('click', () => {
     t.questions.push(emptyQuestion());
@@ -198,8 +203,10 @@
     save(); drawQuestions(); share(); $('#q' + (t.questions.length - 1) + 'ask').focus();
   });
   $('#start-new').addEventListener('click', () => {
-    if (!t.example && t.questions.some((q) => q.ask.trim()) && !window.confirm('Clear these questions and start the next test? Your card stays the same, and links you already sent keep working.')) return;
-    t = { ...t, example: false, title: '', total: t.top, turn: 0, questions: [emptyQuestion()] };
+    if (!t.example && t.questions.some((q) => q.ask.trim()) && !window.confirm('Clear these questions and start the next test? ' + (t.keep ? 'Your card stays the same, and links you already sent keep working.' : 'It gets a new card. The card and the link for this test keep working.'))) return;
+    // Codes nobody has seen yet can stay. After that, a new test means new codes.
+    const same = t.keep || t.example;
+    t = { ...t, id: same ? t.id : FF.newId(), printed: same && t.printed, cols: t.keep ? t.cols : 1, example: false, title: '', total: t.top, turn: 0, questions: [emptyQuestion()] };
     $('#many-said').textContent = ''; drawAll(); $('#title').focus();
   });
   $('#copy-link').addEventListener('click', (e) => copy(shareUrl, e.target));

@@ -65,7 +65,7 @@
     const q = test.questions[d.question - 1], work = fixer(test.id, q, (r) => reveal(d, r), { past, save: (p) => keepPlace(d.code, p) }, { asks: true });
     show(
       el('h1', {}, 'Fix question ' + d.question + ' first'),
-      el('p', {}, 'Then your grade opens. If you get stuck, it opens anyway.'),
+      el('p', {}, 'Then your grade opens.'),
       el('div', { class: 'sheet stack' },
         el('p', { class: 'field' }, cross(), el('span', { class: 'big' }, el('span', { class: 'todo' }, q.ask))),
         work.box),

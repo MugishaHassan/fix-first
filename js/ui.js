@@ -90,7 +90,7 @@
         if (here === 2) way.hidden = false;
         const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
         const tight = (s) => String(s || '').replace(/\s/g, ''), sum = tight(q.sum) === tight(q.ask) ? '' : q.sum;   // the question itself is no help
-        said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : red ? 'Read the red comment again.' : 'Try once more.')
+        said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : red ? 'Read the red comment again.' : 'Try once more.') + (how.asks ? ' If you\u2019re still stuck after one more try, your grade opens anyway.' : '')
           : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the calculation was ' : 'Try this calculation: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
         answer.select();
       });

@@ -53,7 +53,7 @@ test('a right fraction that isn\u2019t simplified doesn\u2019t show a wrong grad
 
 test('the number alone doesn\u2019t give the grade away', () => {
   for (const l of all) assert.notEqual(l.key % 100 % 11, 0, l.asks.join(' '));     // 200 + 66 would show the 66
-  for (const l of all) for (let grade = 0; grade <= l.total; grade++) {
+  for (const l of all) for (let grade = 0; grade < l.total; grade++) {       // full marks have nothing to fix
     const could = Board.couldBe(Board.onPaper(grade, l), String(l.key).length, l.total);
     assert.ok(could.includes(grade)); assert.ok(could.length >= (l.total === 10 ? 4 : l.total / 3), l.asks.join(' ') + ' grade ' + grade + ': ' + could);
   }
@@ -64,7 +64,7 @@ test('Amina: the grade is 6, the paper says 122, and an $80 bag at 30% off leave
   assert.deepEqual([three.asks, three.key, Board.onPaper(6, three)], [['An $80 bag is 30% off. What do you pay?'], 56, 122]);
   assert.equal(Board.open(122, '$56', three, 10), 6);
   assert.equal(Board.open(122, '50', three, 10), null);
-  assert.deepEqual(Board.couldBe(122, 2, 10), [3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(Board.couldBe(122, 2, 10), [3, 4, 5, 6, 7, 8, 9]);
   assert.ok(b.every((l) => l.key));
 });
 

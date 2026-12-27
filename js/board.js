@@ -30,15 +30,16 @@
     return { ask: one.ask, answer: one.answer, key, wrong, places, frac: !!frac, fits: Number(key) > 0 && !(frac && Number(frac[1]) >= Number(frac[2])) };
   }
 
-  /* Someone sees only the number on the paper, and knows how many digits the answer has. Which grades are still possible? */
+  /* Someone sees only the number on the paper, and knows how many digits the answer has. Which grades are still possible?
+     A paper with a marked mistake never has full marks. */
   function couldBe(onPaper, digits, total) {
     const low = 10 ** (digits - 1), high = 10 ** digits - 1, out = [];
-    for (let g = 0; g <= total; g++) if (onPaper - STEP * g >= low && onPaper - STEP * g <= high) out.push(g);
+    for (let g = 0; g < total; g++) if (onPaper - STEP * g >= low && onPaper - STEP * g <= high) out.push(g);
     return out;
   }
-  const enough = (total) => (total <= 10 ? Math.min(4, total + 1) : Math.ceil((total + 1) / 3));
+  const enough = (total) => (total <= 10 ? Math.min(4, total) : Math.ceil(total / 3));
   /* 200 + 66 is 266, and the 66 shows. 55 + 22 is 77, which looks like a 7. So an answer never ends in 00, 11, 22 and so on. */
-  const hides = (key, total) => Number(key) % 100 % STEP !== 0 && [0, total].every((g) => couldBe(Number(key) + STEP * g, key.length, total).length >= enough(total));
+  const hides = (key, total) => Number(key) % 100 % STEP !== 0 && [0, total - 1].every((g) => couldBe(Number(key) + STEP * g, key.length, total).length >= enough(total));
 
   /* Would this wrong answer leave something that looks like a grade? */
   const shows = (wrong, key, total) => { const d = Number(wrong) - Number(key); return d % STEP === 0 && Math.abs(d) / STEP <= total; };
