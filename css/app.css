@@ -68,6 +68,15 @@ svg.pen path, .ring path { fill: none; stroke: var(--red); stroke-width: 4; stro
 .fix > * + * { margin-top: 0.6rem; }
 .old { text-decoration: line-through; text-decoration-thickness: 2px; }
 
+/* ---- home: three seconds with an ordinary test, first face down ---- */
+.look .after, :root:not(.look) .before { display: none; }
+.facedown { display: grid; align-content: center; gap: 1rem; min-height: 21rem; }
+.facedown:has(.through) { grid-template-rows: auto 1fr; align-content: stretch; align-items: center; }
+.through { transform: scaleX(-1); opacity: 0.15; }
+.facedown .big { font-weight: 700; }
+.options { display: grid; gap: 0.6rem; justify-items: start; }
+.options .btn { text-align: left; }
+
 .field { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
 .field label, .label { display: block; font-weight: 700; }
 input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0.3rem; padding: 0.55rem 0.7rem; min-height: 2.9rem; width: 100%; }
@@ -124,6 +133,7 @@ details > summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
 @media (min-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
   .hero .say { position: sticky; top: 2rem; }
+  .facedown { min-height: 31rem; }
   .two { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 30rem) {
@@ -155,7 +165,10 @@ output { display: block; min-height: 2.9rem; min-width: 7rem; }
 @media (prefers-reduced-motion: no-preference) {
   .draw path { stroke-dasharray: 90; animation: draw 0.35s ease-out both; }
   .grade.open .score { animation: write 0.6s 0.35s ease-out both; }
+  .grade.still.open .score { animation: none; }
+  .turned { animation: turn 0.3s ease-out; }
 }
+@keyframes turn { from { transform: perspective(70rem) rotateY(-85deg); } }
 @keyframes draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
 @keyframes write { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -10% -20% -5%); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

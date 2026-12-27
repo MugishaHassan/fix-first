@@ -16,6 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
+<script>if (location.hash !== '#demo') document.documentElement.classList.add('look');</script>
 </head>
 <body>
 <header class="wrap bar">
@@ -27,8 +28,9 @@
   <section class="wrap hero">
     <div class="say">
       <h1>Fix one mistake. Then see your grade.</h1>
-      <p class="lead">It's easy to look at the grade and skip the comments. Fix First puts the grade last.</p>
-      <p>Try it on Amina's test. Instead of a grade, her teacher wrote a code. Correct question 3 and the grade opens.</p>
+      <p class="lead before">First, you get a test back yourself. You have three seconds to look at it.</p>
+      <p class="lead after">It's easy to look at the grade and skip the comments. Fix First puts the grade last.</p>
+      <p class="after">Try it on Amina's test. Instead of a grade, her teacher wrote a code. Correct question 3 and the grade opens.</p>
     </div>
     <div class="sheet" id="demo"><noscript>Amina's test needs JavaScript to open.</noscript></div>
   </section>

@@ -30,7 +30,7 @@ Then visit http://localhost:8000.
 
 | Page | What it is for |
 |---|---|
-| `index.html` | Try the idea on a marked test |
+| `index.html` | Look at an ordinary test for three seconds, then try the idea on Amina's |
 | `student.html` | Type a code, fix one mistake, see the grade |
 | `teacher.html` | The code card, the test (paste it, one question on each line), and the class link |
 | `test.html` | A five-minute test: half get the grade first, half fix a mistake first |
