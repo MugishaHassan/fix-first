@@ -127,6 +127,7 @@
   function share() {
     const sealed = FF.sealTest(t, Sums), open = sealed.questions.map((s, i) => (s.ask && s.sealed.length && !settled(s, t.questions[i]) ? i + 1 : 0)).filter(Boolean);
     const full = sealed.questions.every((q) => q.ask && q.sealed.length), ok = full && !open.length;
+    drawBoard();
     $('#share').hidden = !ok;
     $('#share-said').textContent = ok ? '' : full ? 'Question ' + open.join(', ') + ': choose the calculation, or write a second question. Then the class link appears here.' : 'Give every question a text and a right answer. Then the class link appears here.';
     if (!ok) return;
@@ -138,6 +139,19 @@
       holder.innerHTML = code.createSvgTag({ cellSize: 4, margin: 4, scalable: true });   // made by the library from our own link
       holder.firstChild.setAttribute('role', 'img'); holder.firstChild.setAttribute('aria-label', 'Square code for the class link');
     } catch (e) { holder.textContent = 'This test is too long for a square code. Send the link instead.'; }
+  }
+
+  /* ---- the board: for classes without phones ---- */
+  const WHY = { words: 'the answer is in words', second: 'it has no second question', trap: 'the usual mistake would pass the check' };
+  function drawBoard() {
+    const lines = Board.board(t, FF.sealTest(t, Sums), FF, Sums), ready = lines.filter((l, i) => t.questions[i].ask.trim() && t.questions[i].answer.trim()), any = ready.some((l) => l.key), eg = Math.min(t.total, t.example ? ex.mark : Math.ceil(t.total * 0.6));
+    $('#board-both').hidden = $('#board-do').hidden = !any;
+    $('#board-said').textContent = any ? '' : 'Your new questions appear here when the test above has questions with answers.';
+    if (!any) return;
+    $('#board-title').textContent = t.title.trim() || 'Your test';
+    $('#board-eg').textContent = 'So a ' + eg + ' becomes';
+    $('#board-lines').replaceChildren(...ready.filter((l) => l.key).map((l) => el('li', { value: String(l.n) }, el('b', {}, l.ask), l.then ? ' Then add ' + l.then + ' to your answer.' : '', l.note ? ' ' + l.note : '', el('span', { class: 'check-line' }, 'Check: the digits add up to ' + l.check + '.'))));
+    $('#board-keys').replaceChildren(...ready.map((l) => el('tr', {}, el('th', { scope: 'row' }, String(l.n)), l.key ? [el('td', {}, String(l.key)), el('td', {}, String(eg + l.key))] : el('td', { colspan: '2' }, 'Not on the board: ' + WHY[l.why] + '.'))));
   }
 
   function drawAll() { $('#title').value = t.title; $('#total').value = t.total; save(); drawCard(); drawQuestions(); share(); }
@@ -162,10 +176,15 @@
     if (!window.confirm('Make a new card? Codes from the old card, and links you already sent, will stop matching.')) return;
     t.id = FF.newId(); t.printed = false; drawAll();
   });
-  $('#print').addEventListener('click', () => { t.printed = true; save(); document.body.classList.remove('only-labels'); window.print(); });
+  $('#print').addEventListener('click', () => { t.printed = true; save(); document.body.classList.remove('only-labels', 'only-board'); window.print(); });
+  $('#print-board').addEventListener('click', () => { document.body.classList.remove('only-labels'); document.body.classList.add('only-board'); window.print(); });
+  $('#board-again').addEventListener('click', () => {
+    if (!t.example && !window.confirm('Change the new questions? Numbers you already wrote on papers will stop matching.')) return;
+    t.turn = (t.turn || 0) + 1; save(); drawBoard();
+  });
   $('#pile').addEventListener('input', drawLabels);
-  $('#print-labels').addEventListener('click', () => { if (!drawLabels()) return $('#pile').focus(); document.body.classList.add('only-labels'); window.print(); });
-  addEventListener('afterprint', () => document.body.classList.remove('only-labels'));
+  $('#print-labels').addEventListener('click', () => { if (!drawLabels()) return $('#pile').focus(); document.body.classList.remove('only-board'); document.body.classList.add('only-labels'); window.print(); });
+  addEventListener('afterprint', () => document.body.classList.remove('only-labels', 'only-board'));
   $('#title').addEventListener('input', (e) => { t.title = e.target.value; save(); share(); });
   $('#total').addEventListener('input', (e) => { const n = whole(e, 1, most()); if (!n) return; t.total = n; if (n > t.top || !t.ownTop) { t.top = n; drawCard(); } save(); share(); });
   $('#add-question').addEventListener('click', () => {
@@ -175,7 +194,7 @@
   });
   $('#start-new').addEventListener('click', () => {
     if (!t.example && t.questions.some((q) => q.ask.trim()) && !window.confirm('Clear these questions and start the next test? Your card stays the same, and links you already sent keep working.')) return;
-    t = { ...t, example: false, title: '', total: t.top, questions: [emptyQuestion()] };
+    t = { ...t, example: false, title: '', total: t.top, turn: 0, questions: [emptyQuestion()] };
     $('#many-said').textContent = ''; drawAll(); $('#title').focus();
   });
   $('#copy-link').addEventListener('click', (e) => copy(shareUrl, e.target));

@@ -88,12 +88,37 @@
       <div class="stack"><p>Or let them scan this from the board.</p><div class="qr" id="qr"></div></div>
     </div>
   </section>
+  <section class="gap stack" id="board-part" aria-labelledby="h-board">
+    <h2 id="h-board">No phones in class? The right answer is the key</h2>
+    <p class="no-print">Instead of a code, write the grade plus the answer to a new question. The student corrects the mistake, does the new question, and takes the answer away. What's left is the grade. You need a board and a pen, and nothing else.</p>
+    <p class="no-print" id="board-said" role="status"></p>
+    <div class="two" id="board-both">
+      <div class="board stack" id="board">
+        <h3 id="board-title"></h3>
+        <ol class="rules">
+          <li>Correct the mistake on your paper.</li>
+          <li>Find that question's number here, and do the new one.</li>
+          <li>Does your answer pass the check? Take it away from the number on your paper. What's left is your grade.</li>
+          <li>Beside your correction, write &#9733; and what went wrong. Still stuck? Write &#9734;, and your teacher will help.</li>
+        </ol>
+        <ol class="lines" id="board-lines"></ol>
+      </div>
+      <div class="sheet stack" id="board-key">
+        <h3>Keep this list to yourself</h3>
+        <p>Find the question you marked. Write the grade plus this number where the grade goes. If there's nothing to fix, just write the grade.</p>
+        <div class="scroll"><table><thead><tr><th scope="col">Question to fix</th><th scope="col">Write the grade plus</th><th scope="col" id="board-eg"></th></tr></thead><tbody id="board-keys"></tbody></table></div>
+        <p class="note">Everyone with the same question gets the same new one, so a friend can pass the answer on, and two friends can see who got more. Codes and phones don't have that problem.</p>
+      </div>
+    </div>
+    <p class="actions no-print" id="board-do"><button class="btn" type="button" id="print-board">Print both pages</button><button class="btn plain" type="button" id="board-again">Change the new questions</button></p>
+  </section>
 </main>
 <footer class="no-print"><div class="wrap stack"><p>Your card and test are saved on this device only. To open them on another one, copy a private link. It holds the answers, so don't send it to students.</p><p><button class="btn plain small" type="button" id="copy-mine">Copy a private link</button></p></div></footer>
 <script src="vendor/lz-string.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="js/sums.js"></script>
 <script src="js/core.js"></script>
+<script src="js/board.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/teacher.js"></script>
 </body>

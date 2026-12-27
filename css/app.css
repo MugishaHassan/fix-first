@@ -159,6 +159,16 @@ output { display: block; min-height: 2.9rem; min-width: 7rem; }
 .todo-note { background: var(--hi); padding: 0.5rem 0.75rem; }
 .labels { display: none; }
 .print-only { display: none; }
+
+/* the board, for classes without phones: the only dark thing on the site */
+.board { background: #2b3a35; color: #f4f7f2; border: 0.6rem solid #8a6a48; border-radius: 0.3rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.board h3 { font: 700 2.1rem/1 Caveat, cursive; }
+.board .rules { margin: 1rem 0 0; padding-left: 1.4rem; }
+.board .rules li + li { margin-top: 0.35rem; }
+.board .lines { margin: 1.25rem 0 0; padding: 1rem 0 0 1.4rem; border-top: 2px dashed #8ba197; }
+.board .lines li + li { margin-top: 0.8rem; }
+.board .lines b { font: 400 1.45rem/1.2 "Patrick Hand", cursive; }
+.check-line { display: block; color: #ffe45c; }
 @media (min-width: 60rem) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
 
 /* One moment: the tick is drawn, then the grade is written. */
@@ -186,6 +196,10 @@ output { display: block; min-height: 2.9rem; min-width: 7rem; }
   .card tr { break-inside: avoid; }
   .only-labels main > section:not([aria-labelledby="h-card"]), .only-labels #h-card, .only-labels .card, .only-labels .print-only { display: none !important; }
   .only-labels .labels { display: grid; grid-template-columns: repeat(3, 1fr); }
+  body:not(.only-board) #board-part { display: none; }
+  .only-board main > section:not(#board-part), .only-board main > div { display: none !important; }
+  .only-board .two { display: block; }
+  .only-board .board { background: none; color: #000; border: 0; padding: 0; break-after: page; font-size: 14pt; } .only-board .check-line { color: #000; } .only-board .board .lines b { font-size: 18pt; }
   .labels div { border: 1px dashed #999; padding: 0.35cm; text-align: center; break-inside: avoid; }
   .labels b { font-size: 18pt; letter-spacing: 0.1em; } .labels small { float: left; }
 }
