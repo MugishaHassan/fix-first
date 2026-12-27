@@ -2,11 +2,13 @@
 
 **Fix one mistake. Then see your grade.**
 
+![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She corrects one mistake, and the grade opens.](pictures/6-three-seconds.gif)
+
 It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens.
 
 It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
 
-**Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
+**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
 
 ![Three phone screens. One: the student has typed what they wrote, $30, so the page shows the comment for that mistake. Two: the student says what went wrong in their own words. Three: a new question like it.](pictures/2-three-small-steps.png)
 

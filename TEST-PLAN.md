@@ -15,7 +15,7 @@ Written on December 27, 2026, before any invitation was sent.
 
 Written on December 27, 2026, before any result was sent.
 
-- **Who:** anyone who opens the first page and sends me their result. The page itself sends nothing.
+- **Who:** anyone who opens the first page and sends me their result. One per person, the first one they send. The page itself sends nothing.
 - **How:** an ordinary marked test shows for three seconds. Then the page asks for the grade and for the teacher's comment. Each question has three answers to choose from, and a way to say "I didn't see it".
 - **What I count:** how many picked the right grade, and how many picked the right comment. Every result that reaches me before 8 pm in Kampala on December 28, 2026 counts.
-- **What it can't show:** I chose the three seconds, and the paper is made up. People who miss something may not send their result. It shows what a quick look catches, and nothing about learning.
+- **What it can't show:** I chose the three seconds, and the paper is made up. The headline above it says "grade", which may pull people there. A guess is right one time in three. People who miss something may not send their result. It shows what a quick look catches, and nothing about learning.

@@ -49,7 +49,7 @@
   }
   function outcome(sawGrade, readIt) {
     const star = (yes) => (yes ? '\u2605' : '\u2606');
-    const says = sawGrade && readIt ? 'You caught both. Not everyone does: a grade takes a glance, and a comment takes reading.'
+    const says = sawGrade && readIt ? 'You caught both, and that was quick. A grade takes a glance, but a comment takes reading.'
       : sawGrade ? 'The grade got through. The comment didn\u2019t. It said:'
         : readIt ? 'You read the comment and missed the grade. That\u2019s the look a teacher hopes for.'
           : 'Three seconds is short, and both got away. The comment said:';
