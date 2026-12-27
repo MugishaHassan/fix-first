@@ -6,7 +6,7 @@ It's easy to look at the grade and skip the comments. Fix First puts the grade l
 
 It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
 
-**Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute.
+**Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
 
 ![The student types the old wrong answer again, and the page says: it looks like you took off $20, not 20%.](pictures/the-page-notices.png)
 
