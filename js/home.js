@@ -71,10 +71,25 @@
     scrollBy({ top: sheet.getBoundingClientRect().top - Math.max(0, before), behavior: 'instant' });   // the paper stays where it was
     turn();
   }
+  /* Two answers on Amina's test are wrong, and only one was marked. The visitor finds the other, as she would. */
+  function hunt(rows) {
+    const said = el('p', { role: 'status' }), pick = (x) => el('button', { class: 'btn plain small', type: 'button', onclick: (e) => {
+      x.mark.replaceChildren(x.q.right ? tick(true) : cross());
+      if (x.q.right) { e.target.disabled = true; said.textContent = 'Question ' + x.n + ' is right. Look again.'; return; }
+      x.wrote.classList.add('old');
+      box.replaceChildren(el('p', { role: 'status' }, 'Found it: ' + x.q.ask + ' is ' + x.q.answer + '. Amina looks for it the same way. She types her other answers, and the page shows which one isn\u2019t right.'));
+    } }, String(x.n));
+    const box = el('div', { class: 'stack' }, el('p', {}, 'One more answer on this test is wrong. Which one?'), el('p', { class: 'actions' }, rows.map(pick)), said);
+    return box;
+  }
   function draw() {
-    const circle = gradeCircle(code), list = el('ol', { class: 'qs' });
+    const circle = gradeCircle(code), list = el('ol', { class: 'qs' }), rows = [];
     ex.questions.forEach((q, i) => {
-      if (i !== ex.question - 1) return list.append(el('li', {}, el('span', {}, q.ask), el('span', { class: 'blue wrote' }, q.wrote), el('span', {})));   // no ticks: students could count them
+      if (i !== ex.question - 1) {                                              // no ticks: students could count them
+        const wrote = el('span', { class: 'blue wrote' }, q.wrote), mark = el('span', {});
+        rows.push({ q, n: i + 1, wrote, mark });
+        return list.append(el('li', {}, el('span', {}, q.ask), wrote, mark));
+      }
       const wrote = el('span', { class: 'blue wrote' }, q.wrote);
       const fix = fixer(ex.id, sealed.questions[i], (r) => {
         wrote.classList.add('old');
@@ -83,7 +98,7 @@
           el('p', { role: 'status' }, 'Amina got ' + grade + '. Beside question 3 she writes:'),
           el('p', { class: 'blue' }, paperLine(r)),
           el('p', {}, r.kind === 'done' ? 'A filled star means fixed, and her teacher can read what she was thinking.' : 'An open star means she is still working on it, so her teacher knows to help.'),
-          el('p', {}, 'She lost points somewhere else too. Can you find the other mistake?'),
+          hunt(rows),
           button('Start again', draw, ' plain small'));
         if (circle.box.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' });
       });

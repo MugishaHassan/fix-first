@@ -99,10 +99,47 @@
     answer.focus({ preventScroll: true });
   }
 
+  /* ---- the other mistakes: the teacher marks one, and the student finds the rest. Nothing here is saved or sent. ---- */
+  function others(rest) {
+    const said = el('p', { class: 'say-so', role: 'status' }), check = el('button', { class: 'btn' }, 'Check them');
+    const rows = rest.map(({ q, n }) => {
+      const input = el('input', { class: 'answer', id: 'other-' + n, autocomplete: 'off', maxlength: '40' }), mark = el('span', {}), work = el('div', { class: 'stack work' });
+      return { q, n, input, mark, work, state: '', row: el('li', {}, el('label', { for: 'other-' + n }, el('b', {}, n + '. '), q.ask), input, mark, work) };
+    });
+    const names = (list) => (list.length === 1 ? 'question ' : 'questions ') + list.map((x) => x.n).join(', ').replace(/, (\d+)$/, ' and $1');
+    function fixToo(x) {
+      const { box, first } = fixer(test.id, x.q, (r) => {
+        x.work.replaceChildren(el('p', {}, 'Write this on your paper, beside question ' + x.n + ':'), el('p', { class: 'blue' }, paperLine(r)));
+        if (r.kind !== 'help') x.mark.replaceChildren(tick(true));
+      }, { past: { wrote: x.input.value.trim() }, save() { /* only on this page */ } }, { asks: true, unmarked: true });
+      x.work.replaceChildren(box); if (first) first.focus({ preventScroll: true });
+    }
+    const form = el('form', { class: 'stack more' }, el('p', {}, 'Type what you wrote on your paper.'), el('ol', { class: 'others' }, rows.map((x) => x.row)), said, el('p', {}, check));
+    form.addEventListener('submit', (e) => {
+      if (e.target !== form) return;                                           // the correction inside has its own form
+      e.preventDefault();
+      const typed = rows.filter((x) => !x.state && x.input.value.trim());
+      if (!typed.length) { said.textContent = 'Type at least one of your answers.'; return; }
+      for (const x of typed) {
+        const right = FF.isRight(test.id, x.q.sealed, x.input.value);
+        x.state = right ? 'right' : 'wrong'; x.input.readOnly = true; x.mark.replaceChildren(right ? tick(true) : cross());
+        if (!right) x.work.replaceChildren(el('p', {}, el('button', { class: 'btn small', type: 'button', onclick: () => fixToo(x) }, 'Fix question ' + x.n)));
+      }
+      const wrong = typed.filter((x) => x.state === 'wrong'), left = rows.filter((x) => !x.state);
+      said.textContent = wrong.length ? 'Found: ' + names(wrong) + '.' : left.length ? 'Right so far. Now ' + names(left) + '.' : 'All of these are right. Ask your teacher where the points went.';
+      check.hidden = !left.length;
+    });
+    setTimeout(() => rows[0].input.focus({ preventScroll: true }), 0);
+    return form;
+  }
+
   /* r is missing when there was nothing to fix. */
   function reveal(d, r) {
     leavePlace();
-    const circle = gradeCircle(d.code), help = r && r.kind === 'help';
+    const circle = gradeCircle(d.code), help = r && r.kind === 'help', lost = test.total - d.mark;
+    const rest = test.questions.map((q, i) => ({ q, n: i + 1 })).filter((x) => x.n !== d.question && x.q.sealed.length);
+    const more = el('div', { class: 'stack more' }, el('p', {}, (lost === 1 ? '1 point is' : lost + ' points are') + ' missing' + (r ? ', and your teacher marked one mistake' : '') + '. Are there more?'),
+      el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: () => more.replaceWith(others(rest)) }, 'Find my other mistakes')));
     show(
       el('h1', {}, !r ? (d.mark === test.total ? 'Nothing to fix. Here is your grade.' : 'Here is your grade') : help ? 'Here is your grade' : 'Fixed. Here is your grade.'),
       el('div', { class: 'sheet stack' },
@@ -110,7 +147,7 @@
         r ? el('p', {}, 'Write this on your paper, beside question ' + d.question + ':') : '',
         r ? el('p', { class: 'blue', style: 'font-size:2rem' }, paperLine(r)) : '',
         r ? el('p', {}, help ? 'An open star means you\u2019re still working on it, and your teacher will know to help. You can type your code again and have another go.' : r.kind === 'done' ? 'A filled star means you fixed it and got another one right.' : 'The tick means you fixed it.') : '',
-        r && !help && d.mark < test.total ? el('p', {}, 'Lost points somewhere else too? Look for that mistake next.') : ''),
+        !help && d.mark < test.total && rest.length ? more : ''),
       el('p', { class: 'actions' }, el('button', { class: 'btn', type: 'button', onclick: askCode }, 'Next student'),
         r && FF.oneMore(test.id, test.questions[d.question - 1], Sums) ? el('button', { class: 'btn plain', type: 'button', onclick: (e) => keep(test.questions[d.question - 1], e.target) }, 'This is my phone. Ask me again next time') : ''));
     circle.open(gradeText(d.mark, test.total));

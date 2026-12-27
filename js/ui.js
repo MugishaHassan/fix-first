@@ -45,11 +45,12 @@
   /* The heart of it: correct one mistake, say what went wrong, do one like it.
      Calls finish({kind, why, tries}). kind is 'done', 'fixed' if there was no second question, or 'help' if it stays hard. Nobody is ever locked out. */
   let serial = 0;
-  /* how.asks: the student first says what they wrote, so the comment fits. how.oneTap: ready sentences at once, as in the friends' test. */
+  /* how.asks: the student first says what they wrote, so the comment fits. how.oneTap: ready sentences at once, as in the friends' test.
+     how.unmarked: a mistake the student found after the grade opened, so there is no red comment on the paper. */
   function fixer(cardId, q, finish, memo, how = {}) {
     const box = el('div', { class: 'fix' });
     const twin = FF.oneMore(cardId, q, window.Sums);
-    let why = '', tries = 0, wrote;
+    let why = '', tries = 0, wrote, red = Boolean(q.comment) && !how.unmarked;
     const tidy = (text) => String(text || '').toLowerCase().replace(/[\s$\u20ac\u00a3]/g, '');
     // $30 on the paper and 30 on the phone are the same answer, so that is no new try.
     const asBefore = (text) => !!wrote && (tidy(text) === tidy(wrote) || FF.isRight(cardId, FF.sealAnswers(cardId, wrote), text));
@@ -89,7 +90,7 @@
         if (here === 2) way.hidden = false;
         const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
         const tight = (s) => String(s || '').replace(/\s/g, ''), sum = tight(q.sum) === tight(q.ask) ? '' : q.sum;   // the question itself is no help
-        said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : q.comment ? 'Read the red comment again.' : 'Try once more.')
+        said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : red ? 'Read the red comment again.' : 'Try once more.')
           : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the calculation was ' : 'Try this calculation: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
         answer.select();
       });
@@ -97,8 +98,8 @@
       const way = el('p', { hidden: true }, el('button', { class: 'btn plain small', type: 'button', onclick: () => {
         settle(cross()); way.remove();
         // One tap, so the open star on the paper always tells the teacher something.
-        ask('What is still hard? Then your grade opens.', ['I don\u2019t know how to start', 'I don\u2019t understand the question', 'I know how, but it keeps going wrong'], (text) => finish({ kind: 'help', why: text, tries }));
-      } }, 'I\u2019m still stuck. Open my grade'));
+        ask(how.unmarked ? 'What is still hard?' : 'What is still hard? Then your grade opens.', ['I don\u2019t know how to start', 'I don\u2019t understand the question', 'I know how, but it keeps going wrong'], (text) => finish({ kind: 'help', why: text, tries }));
+      } }, how.unmarked ? 'I\u2019m still stuck' : 'I\u2019m still stuck. Open my grade'));
       if (here >= 2) way.hidden = false;
       box.append(form, said, way);
       return answer;
@@ -120,9 +121,11 @@
     }
     /* The teacher typed the comment for the usual mistake. Only a student who made that one gets it. */
     function reply() {
-      const usual = window.Sums && Sums.slip(q.ask, q.sum), mine = wrote && oldWay(false, wrote);
+      const usual = window.Sums && Sums.slip(q.ask, q.sum), mine = wrote && oldWay(false, wrote), fits = Boolean(q.comment && (mine || !usual));
+      red = red || fits;
       if (wrote) box.append(el('p', {}, 'You wrote ', el('s', { class: 'blue' }, wrote)));
-      box.append(q.comment && (mine || !usual) ? el('p', { class: 'red' }, q.comment) : mine ? el('p', { class: 'red' }, mine.trim()) : el('p', {}, 'Read the red comment on your paper. Then try again.'));
+      box.append(fits ? el('p', { class: 'red' }, q.comment) : mine ? el('p', { class: 'red' }, mine.trim())
+        : el('p', {}, how.unmarked ? 'Go through it again, one step at a time.' : 'Read the red comment on your paper. Then try again.'));
     }
 
     /* A line for their own words. Asked once for a few real words, then it stays as they wrote it. */
