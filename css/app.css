@@ -179,6 +179,12 @@ output { display: block; min-height: 2.9rem; min-width: 7rem; }
 .board .lines li + li { margin-top: 0.8rem; }
 .board .lines b { font: 400 1.45rem/1.2 "Patrick Hand", cursive; }
 .check-line { display: block; color: #ffe45c; }
+.chalk { font: 400 1.6rem/1.25 "Patrick Hand", cursive; }
+.on-paper .board { padding-bottom: 4.5rem; }
+.on-paper .sheet { width: min(24rem, 90%); margin: -3rem 0 0 auto; position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 1.25rem; }
+.on-paper .grade { width: 8.5rem; height: 5rem; grid-row: span 2; } .on-paper .grade .red { font-size: 3.2rem; } .on-paper .blue { font-size: 2rem; white-space: nowrap; }
+@media (max-width: 30rem) { .on-paper .grade { width: 6.5rem; height: 4.2rem; } .on-paper .grade .red { font-size: 2.6rem; } .on-paper .blue { font-size: 1.7rem; } }
+.on-paper .old { opacity: 0.6; text-decoration-color: var(--red); }
 @media (min-width: 60rem) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
 
 /* One moment: the tick is drawn, then the grade is written. */

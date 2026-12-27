@@ -4,17 +4,25 @@
 
 ![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She corrects one mistake, and the grade opens.](pictures/6-three-seconds.gif)
 
-It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens.
+It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens. It also works with only a blackboard.
 
 It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
 
-**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
+**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (75 seconds, no sound).
 
 ![Three phone screens. One: the student has typed what they wrote, $30, so the page shows the comment for that mistake. Two: the student says what went wrong in their own words. Three: a new question like it.](pictures/2-three-small-steps.png)
 
 The teacher's side is one printed card. Find the grade, go across to the mistake worth fixing, and write that code on the paper.
 
 ![The teacher's code card.](pictures/4-one-card-for-the-teacher.png)
+
+## No phones? The right answer is the key
+
+The teacher writes the grade plus the answer to a new question, 6 + 56 = 62. The question is on the board: *An $80 bag is 30% off. What do you pay?* The student corrects the mistake, does the new question, gets 56 and takes it away. What's left is the grade. The teacher's page makes the board and the list of numbers for any test with number answers.
+
+![On the board: an $80 bag is 30% off, what do you pay? Check: the digits add up to 11. On the paper: 62. 62 minus 56 leaves 6. With the old mistake, 12 is left, and nobody gets 12 out of 10.](pictures/5-no-phones-needed.png)
+
+In 6,400 questions for the board, neither the usual mistake nor a slip of up to 8 ever left something that could be a grade (`node tests/measure.js board`).
 
 ## Where it stands
 
@@ -33,8 +41,8 @@ Then visit http://localhost:8000.
 | Page | What it is for |
 |---|---|
 | `index.html` | Look at an ordinary test for three seconds, then try the idea on Amina's |
-| `student.html` | Type a code, fix one mistake, see the grade |
-| `teacher.html` | The code card, the test (paste it, one question on each line), and the class link |
+| `student.html` | Type a code, fix one mistake, see the grade, then look for the other mistakes |
+| `teacher.html` | The code card, the test (paste it, one question on each line), the class link, and the board for classes without phones |
 | `test.html` | A five-minute test: half get the grade first, half fix a mistake first |
 | `collect.html` | Adds up the result codes from that test |
 

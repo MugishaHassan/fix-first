@@ -69,7 +69,7 @@
       el('div', { class: 'sheet stack' },
         el('p', { class: 'field' }, cross(), el('span', { class: 'big' }, el('span', { class: 'todo' }, q.ask))),
         work.box),
-      el('p', { class: 'note' }, 'Stuck? Ask a friend or your teacher. That counts too.'),
+      el('p', { class: 'note' }, 'Stuck? Ask a friend or your teacher to explain it.'),
       el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: askCode }, 'Type a different code')));
     if (work.first) work.first.focus({ preventScroll: true });
   }
@@ -110,7 +110,9 @@
     function fixToo(x) {
       const { box, first } = fixer(test.id, x.q, (r) => {
         x.work.replaceChildren(el('p', {}, 'Write this on your paper, beside question ' + x.n + ':'), el('p', { class: 'blue' }, paperLine(r)));
-        if (r.kind !== 'help') x.mark.replaceChildren(tick(true));
+        x.state = 'done'; if (r.kind !== 'help') { x.input.classList.add('old'); x.mark.replaceChildren(tick(true)); }
+        const open = rows.filter((y) => y.state === 'wrong');
+        said.textContent = open.length ? 'Still to fix: ' + names(open) + '.' : rows.every((y) => y.state) ? 'That was the last one.' : '';
       }, { past: { wrote: x.input.value.trim() }, save() { /* only on this page */ } }, { asks: true, unmarked: true });
       x.work.replaceChildren(box); if (first) first.focus({ preventScroll: true });
     }

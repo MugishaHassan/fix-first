@@ -39,3 +39,23 @@ if (part === 'words') (async () => {          // word questions other people wro
   }
   console.log({ part, split, ...n }); if (process.argv[4]) console.log(bad.slice(0, 12), all.filter((r) => !Sums.find(r.Body.replace(/[.,\s]*$/, '. ') + r.Question, tidy(r.Answer)).length).slice(0, 8).map((r) => [r.Body + ' ' + r.Question, r.Equation, r.Answer]));
 })();
+
+/* The board, for classes without phones: node tests/measure.js board
+   For many tests, does the usual mistake, or a slip of up to 8, ever leave something that can be a grade? */
+if (process.argv[2] === 'board') {
+  const Board = require('../js/board.js'), FF = require('../js/core.js'), Sums = require('../js/sums.js');
+  const plain = ['48 \u2212 19', '503 \u2212 278', '67 + 58', '248 + 375', '7 \u00d7 8', '46 \u00d7 7', '34 \u00d7 26', '3 + 4 \u00d7 5', '(8 + 4) \u00d7 3', '1/2 + 1/4', '2/3 \u2212 1/6', '2/3 \u00d7 3/5', '2.5 + 1.75', 'Solve 3x + 5 = 20', 'Solve 4x = 48'];
+  const words = [['A $50 bag is 20% off. What do you pay?', '50 \u2212 50 \u00d7 20 \u00f7 100'], ['3 hours at 40 mph. How far?', '3 \u00d7 40'], ['A box holds 12 eggs. How many eggs are in 15 boxes?', '12 \u00d7 15'], ['What is 15% of 60?', '60 \u00d7 15 \u00f7 100'], ['There are 24 boys and 18 girls. How many children?', '24 + 18']];
+  let made = 0, missing = 0, usual = 0, slips = 0, shown = 0;
+  for (const total of [10, 20, 50, 100]) for (let c = 0; c < 80; c++) {
+    const t = { id: 'class' + c, title: '', total, questions: [...plain.map((ask) => ({ ask, answer: Sums.equation(ask) || Sums.solve(ask) })), ...words.map(([ask, answer]) => ({ ask, answer }))] };
+    for (const l of Board.board(t, FF.sealTest(t, Sums), FF, Sums)) {
+      if (l.why) { missing++; continue; }
+      made++;
+      const opens = (w) => { if (Board.addUp(w) !== l.check) return false; return Math.abs(w - l.key) <= total; };
+      for (const w of Board.usual({ ask: l.ask, sum: '' }, Sums).map(Board.digits).filter(Boolean)) { usual++; if (opens(Number(w) + l.then)) shown++; }
+      for (let by = -8; by <= 8; by++) if (by) { slips++; if (opens(l.key + by)) shown++; }
+    }
+  }
+  console.log(`${made} questions for the board, ${missing} left out. ${usual} usual mistakes and ${slips} small slips tried. ${shown} of them showed a grade.`);
+}
