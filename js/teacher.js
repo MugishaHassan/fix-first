@@ -90,11 +90,11 @@
           tell(); save(); share();
         }, button = (text, sum) => el('button', { class: 'btn plain small', type: 'button', onclick: () => pick(sum) }, text);
         note.className = done && !settled(s, q) ? 'todo-note' : 'note';
-        if (!done) return note.replaceChildren(s.ask && !guess(q) ? 'Type the right answer. The page then looks for the sum behind your question.' : '');
-        if (like) return note.replaceChildren(q.sum && s.sum === q.sum ? 'The sum behind it: ' + s.sum + '. ' : a.sum ? 'Your sum gives ' + a.answer + '. ' : '',
+        if (!done) return note.replaceChildren(s.ask && !guess(q) ? 'Type the right answer. The page then looks for the calculation behind your question.' : '');
+        if (like) return note.replaceChildren(q.sum && s.sum === q.sum ? 'The calculation behind it: ' + s.sum + '. ' : a.sum ? 'Your calculation gives ' + a.answer + '. ' : '',
           'Each student then gets one like it with their own numbers, such as: \u201c' + like.ask + '\u201d Answer ' + like.answer + '.' + (trap && trap.wrong ? ' The usual mistake there gives ' + trap.wrong + ', so it can\u2019t pass by luck.' : '') + ' If that looks wrong, write your own below. ', q.sum ? button('Choose again', '') : '');
         if (s.twin) return note.replaceChildren('Students get your own second question.');
-        if (found.length) return note.replaceChildren(found.length === 1 ? 'Is this the sum behind it? ' : 'Which sum is behind it? ', ...found.map((x) => button(x, x)), button('None of these', 'none'));
+        if (found.length) return note.replaceChildren(found.length === 1 ? 'Is this the calculation behind it? ' : 'Which calculation is behind it? ', ...found.map((x) => button(x, x)), button('None of these', 'none'));
         more.open = true;
         const only = el('input', { type: 'checkbox' }); only.checked = Boolean(q.alone); only.addEventListener('change', () => { q.alone = only.checked ? 'yes' : ''; tell(); save(); share(); });
         note.replaceChildren(q.alone ? 'Students only correct this one, so a friend can pass on the answer. ' : 'Write your own question like it below. Without a second question, a friend can just pass on the answer. ', el('label', { class: 'check' }, only, ' No second question'), q.sum === 'none' ? button('Choose a sum', '') : '');
@@ -114,7 +114,7 @@
         inputs[key] = input;
         return el('div', {}, el('label', { for: id }, label), input);
       };
-      const fields = el('div', { class: 'grid' }, box('ask', 'Question'), box('answer', 'Right answer, or the sum', '31, or 3 \u00d7 12 \u2212 5'), box('comment', 'The comment you would write in red', '', true), box('idea', 'The wrong idea behind it, as a student would say it', 'I thought\u2026 20% off means $20 off', true));
+      const fields = el('div', { class: 'grid' }, box('ask', 'Question'), box('answer', 'Right answer, or the calculation', '31, or 3 \u00d7 12 \u2212 5'), box('comment', 'The comment you would write in red', '', true), box('idea', 'The wrong idea behind it, as a student would say it', 'I thought\u2026 20% off means $20 off', true));
       const more = el('details', {}, el('summary', {}, 'More, if you want'), el('div', { class: 'grid' },
         box('help', 'How to do it, shown after two tries'), el('div', {}), box('twin', 'Your own question like it'), box('twinAnswer', 'Its right answer')));
       tell();
@@ -128,7 +128,7 @@
     const sealed = FF.sealTest(t, Sums), open = sealed.questions.map((s, i) => (s.ask && s.sealed.length && !settled(s, t.questions[i]) ? i + 1 : 0)).filter(Boolean);
     const full = sealed.questions.every((q) => q.ask && q.sealed.length), ok = full && !open.length;
     $('#share').hidden = !ok;
-    $('#share-said').textContent = ok ? '' : full ? 'Question ' + open.join(', ') + ': choose the sum, or write a second question. Then the class link appears here.' : 'Give every question a text and a right answer. Then the class link appears here.';
+    $('#share-said').textContent = ok ? '' : full ? 'Question ' + open.join(', ') + ': choose the calculation, or write a second question. Then the class link appears here.' : 'Give every question a text and a right answer. Then the class link appears here.';
     if (!ok) return;
     shareUrl = new URL('student.html', location.href).href.split('#')[0] + '#t=' + FF.pack(sealed, LZString) + '&v=3';
     $('#open-link').href = shareUrl;

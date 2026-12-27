@@ -92,7 +92,7 @@
       const right = FF.isRight(old.id, one.sealed, answer.value);
       store.set('again', right ? kept().filter((k) => k.q.ask !== old.q.ask) : kept().map((k) => (k.q.ask === old.q.ask ? { ...k, when: Date.now(), title: test.title } : k)));
       form.replaceWith(el('p', { class: 'field' }, el('span', { class: 'blue' }, answer.value.trim()), right ? tick(true) : cross()));
-      said.textContent = right ? 'It stuck. You won\u2019t see this one again.' : 'Not this time, and that\u2019s normal. ' + (old.q.help || (old.q.sum ? 'For ' + old.q.ask + ' the sum was ' + old.q.sum + '.' : old.q.comment)) + ' It will come back once more.';
+      said.textContent = right ? 'It stuck. You won\u2019t see this one again.' : 'Not this time, and that\u2019s normal. ' + (old.q.help || (old.q.sum ? 'For ' + old.q.ask + ' the calculation was ' + old.q.sum + '.' : old.q.comment)) + ' It will come back once more.';
       go.textContent = 'Go on to my test'; go.focus({ preventScroll: true });
     });
     show(el('h1', {}, 'First, one from last time'), el('p', {}, 'You fixed this kind of question before. Is it still there?'),

@@ -8,11 +8,11 @@ It is a plain website: no accounts, no names, no server. After the first visit i
 
 **Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
 
-![The student types the old wrong answer again, and the page says: it looks like you took off $20, not 20%.](pictures/the-page-notices.png)
+![Three phone screens. One: the student types the old wrong answer again, and the page says it looks like you took off $20, not 20%. Two: the student says what went wrong. Three: a new question like it.](pictures/2-three-small-steps.png)
 
 The teacher's side is one printed card. Find the grade, go across to the mistake worth fixing, and write that code on the paper.
 
-![The teacher's code card.](pictures/the-code-card.png)
+![The teacher's code card.](pictures/4-one-card-for-the-teacher.png)
 
 ## Where it stands
 
@@ -42,7 +42,7 @@ Four signs hold a grade, the question to fix and a check, mixed up with a key fr
 
 The right answers are stored scrambled in the class link. This stops a quick look. It would not stop a programmer.
 
-`js/sums.js` works out plain sums and simple equations, and writes new ones with different numbers for each student. For a question in words, the teacher types the answer, and it looks for the sum behind it. The teacher confirms. It never guesses an answer from words.
+`js/sums.js` works out plain calculations and simple equations, and writes new ones with new numbers. For a question in words, the teacher types the answer, and it looks for the calculation behind it. The teacher confirms. It never guesses an answer from words.
 
 It also knows 14 usual mistakes, like taking the small digit from the big one. It suggests a comment for them, tells a student who makes one again, and never uses a new question where the usual mistake would give the right answer. After two different tries it works out a first step, such as 503 − 200 = 303 for 503 − 278.
 
@@ -55,7 +55,7 @@ node tests/measure.js practice
 node tests/measure.js words
 ```
 
-The last three print the numbers in the write-up: wrongly copied codes, practice questions where the usual mistake would pass, and how often the page finds the right sum. The last one reads 300 questions from [SVAMP](https://github.com/arkilpatel/SVAMP) (MIT) over the internet.
+The last three print the numbers in the write-up: wrongly copied codes, practice questions where the usual mistake would pass, and how often the page finds the right calculation. The last one reads 300 questions from [SVAMP](https://github.com/arkilpatel/SVAMP) (MIT) over the internet.
 
 ## Thanks
 

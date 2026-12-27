@@ -77,7 +77,7 @@
           return second ? finish({ kind: 'done', why, tries }) : reason();
         }
         // Only a different, real try counts. Any two numbers open the way out, so still nobody is locked out.
-        if (FF.wantsNumber(sealed) && !FF.isNumber(answer.value)) { said.textContent = window.Sums && Sums.solve(answer.value) != null ? 'That\u2019s the sum. Now work it out.' : 'This answer is a number. Make your best guess.'; answer.select(); return; }
+        if (FF.wantsNumber(sealed) && !FF.isNumber(answer.value)) { said.textContent = window.Sums && Sums.solve(answer.value) != null ? 'That\u2019s the calculation. Now work it out.' : 'This answer is a number. Make your best guess.'; answer.select(); return; }
         const given = answer.value.toLowerCase().replace(/\s/g, '');
         if (tried.has(given)) { said.textContent = 'You already tried that one. Try something else.'; answer.select(); return; }
         tried.add(given); here++; tries++; remember({ [part]: [...tried], tries });
@@ -85,7 +85,7 @@
         const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
         const tight = (s) => String(s || '').replace(/\s/g, ''), sum = tight(q.sum) === tight(q.ask) ? '' : q.sum;   // the question itself is no help
         said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : q.comment ? 'Read the red comment again.' : 'Try once more.')
-          : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the sum was ' : 'Try this sum: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
+          : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the calculation was ' : 'Try this calculation: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
         answer.select();
       });
       // After two different tries, the student can always open the grade and ask for help.
