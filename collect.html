@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add up the results | Fix First</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c3d6e4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="narrow bar"><a class="brand" href="index.html">Fix First</a></header>
+<main class="narrow stack">
+  <h1>The friends' test</h1>
+  <h2>Invite people</h2>
+  <p>Send each person a different invitation. Chance has already put half of them in each group, so you can also see who never came back.</p>
+  <div class="sheet stack"><p id="invite-said" role="status"></p><p class="actions"><button class="btn" type="button" id="next-invite">Copy the next invitation</button><button class="btn plain" type="button" id="undo-invite">I didn't send the last one</button></p></div>
+  <h2>Add up the results</h2>
+  <p>Paste the messages your friends sent back. Extra words don't matter, and each code is counted once.</p>
+  <div class="sheet stack"><div><label class="label" for="paste">Messages</label><textarea id="paste" rows="6"></textarea></div></div>
+  <div id="out" class="stack" role="status"></div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/collect.js"></script>
+</body>
+</html>

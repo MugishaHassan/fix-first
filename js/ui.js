@@ -1,0 +1,158 @@
+/* Small helpers shared by every page. Text from a class link is always set as text, never as HTML. */
+(function () {
+  'use strict';
+  const $ = (sel, from) => (from || document).querySelector(sel);
+
+  function el(tag, props, ...kids) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else if (k in node && k !== 'list' && typeof v !== 'string') node[k] = v;
+      else node.setAttribute(k, v === true ? '' : v);
+    }
+    node.append(...kids.flat().filter((k) => k != null && k !== false));
+    return node;
+  }
+
+  const store = {
+    get(key, otherwise) { try { const v = localStorage.getItem('fixfirst.' + key); return v == null ? otherwise : JSON.parse(v); } catch (e) { return otherwise; } },
+    set(key, value) { try { localStorage.setItem('fixfirst.' + key, JSON.stringify(value)); return true; } catch (e) { return false; } },
+    drop(key) { try { localStorage.removeItem('fixfirst.' + key); } catch (e) { /* nothing saved */ } },
+  };
+
+  function svg(cls, box, d, stretch) {
+    const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('class', cls); s.setAttribute('viewBox', box); s.setAttribute('aria-hidden', 'true');
+    if (stretch) s.setAttribute('preserveAspectRatio', 'none');
+    p.setAttribute('d', d); if (stretch) p.setAttribute('vector-effect', 'non-scaling-stroke');
+    s.append(p); return s;
+  }
+  const tick = (drawn) => svg('pen' + (drawn ? ' draw' : ''), '0 0 40 32', 'M3 17 L14 28 L37 3');
+  const cross = () => svg('pen', '0 0 40 32', 'M6 4 L33 28 M32 3 L7 29');
+  const ring = () => svg('ring', '0 0 220 110', 'M46 22 C88 0 186 2 209 44 C230 88 132 108 70 103 C6 96 -8 52 34 26 C46 18 62 14 78 12', true);
+
+  /* The circle on a test: it shows a code, and later the grade. */
+  function gradeCircle(code) {
+    const score = el('span', { class: 'red score' }), hidden = el('span', { class: 'red code' }, code);
+    const box = el('div', { class: 'grade' }, ring(), hidden, score);
+    return { box, open(text) { score.textContent = text; box.classList.add('open'); } };
+  }
+
+  const gradeText = (mark, total) => String(mark).replace('.5', '\u00bd').replace(/^0\u00bd/, '\u00bd') + '/' + total;
+
+  /* The heart of it: correct one mistake, say what went wrong, do one like it.
+     Calls finish({kind, why, tries}). kind is 'done', 'fixed' if there was no second question, or 'help' if it stays hard. Nobody is ever locked out. */
+  let serial = 0;
+  function fixer(cardId, q, finish, memo) {
+    const box = el('div', { class: 'fix' });
+    const twin = FF.oneMore(cardId, q, window.Sums);
+    let why = '', tries = 0;
+    const past = (memo && memo.past) || {}, remember = (more) => { if (memo) memo.save(Object.assign(past, more)); };
+
+    /* If the answer is what the usual wrong way gives, say so: "It looks like you took off $20, not 20%." */
+    function oldWay(second, text) {
+      const s = window.Sums && (second ? twin.sum !== undefined && Sums.slip(twin.ask, twin.sum) : Sums.slip(q.ask, q.sum));
+      // A long wrong answer such as 2.666667 may be typed as 2.67 or 2.6.
+      const typed = text.trim().replace(/^[$\u20ac\u00a3]\s*/, ''), places = (typed.split('.')[1] || '').length;
+      const rounded = s && places && /\.\d{4}/.test(s.wrong) && Math.abs(s.wrong - typed) < 10 ** -places;
+      return s && s.wrong && (rounded || FF.isRight(cardId, FF.sealAnswers(cardId, s.wrong), text)) ? 'It looks like you ' + s.idea.slice(2).replace(/\bI\b/g, 'you') + '. ' : '';
+    }
+
+    function answerBox(second) {
+      const id = 'answer-' + (++serial);
+      const answer = el('input', { class: 'answer', id, autocomplete: 'off', enterkeyhint: 'done', maxlength: '40' });
+      const said = el('p', { class: 'say-so', role: 'status' });
+      const form = el('form', { class: 'field' }, el('div', {}, el('label', { for: id }, second ? 'Your answer' : 'Try again'), answer), el('button', { class: 'btn' }, 'Check my answer'));
+      const settle = (mark) => { form.replaceWith(el('p', { class: 'field' }, el('span', { class: 'blue' }, answer.value.trim()), mark)); said.remove(); };
+      const part = second ? 'b' : 'a', tried = new Set(past[part] || []); let here = tried.size, nudged = false;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!answer.value.trim()) { said.textContent = 'Write your answer first.'; answer.focus(); return; }
+        const sealed = second ? twin.sealed : q.sealed;
+        if (FF.isRight(cardId, sealed, answer.value)) {
+          if (!nudged && FF.canSimplify(answer.value)) { nudged = true; said.textContent = 'That\u2019s equal. Can you write it more simply?'; answer.select(); return; }
+          settle(tick(true)); way.remove(); if (!second) remember({ fixed: answer.value.trim() });
+          return second ? finish({ kind: 'done', why, tries }) : reason();
+        }
+        // Only a different, real try counts. Any two numbers open the way out, so still nobody is locked out.
+        if (FF.wantsNumber(sealed) && !FF.isNumber(answer.value)) { said.textContent = window.Sums && Sums.solve(answer.value) != null ? 'That\u2019s the sum. Now work it out.' : 'This answer is a number. Make your best guess.'; answer.select(); return; }
+        const given = answer.value.toLowerCase().replace(/\s/g, '');
+        if (tried.has(given)) { said.textContent = 'You already tried that one. Try something else.'; answer.select(); return; }
+        tried.add(given); here++; tries++; remember({ [part]: [...tried], tries });
+        if (here === 2) way.hidden = false;
+        const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
+        const tight = (s) => String(s || '').replace(/\s/g, ''), sum = tight(q.sum) === tight(q.ask) ? '' : q.sum;   // the question itself is no help
+        said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : q.comment ? 'Read the red comment again.' : 'Try once more.')
+          : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the sum was ' : 'Try this sum: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
+        answer.select();
+      });
+      // After two different tries, the student can always open the grade and ask for help.
+      const way = el('p', { hidden: true }, el('button', { class: 'btn plain small', type: 'button', onclick: () => {
+        settle(cross()); way.remove();
+        // One tap, so the open star on the paper always tells the teacher something.
+        ask('What is still hard? Then your grade opens.', ['I don\u2019t know how to start', 'I don\u2019t understand the question', 'I know how, but it keeps going wrong'], (text) => finish({ kind: 'help', why: text, tries }));
+      } }, 'I\u2019m still stuck. Open my grade'));
+      if (here >= 2) way.hidden = false;
+      box.append(form, said, way);
+      return answer;
+    }
+
+    /* One tap, or a few words of their own. */
+    function ask(title, options, done) {
+      const holder = el('div', { class: 'stack' });
+      const choose = (text) => { holder.replaceWith(el('p', { class: 'blue' }, text)); done(text); };
+      const pick = (text) => el('button', { class: 'btn plain small', type: 'button', onclick: () => choose(text) }, text);
+      const own = el('button', { class: 'btn plain small', type: 'button' }, 'Something else');
+      own.addEventListener('click', () => {
+        const id = 'why-' + (++serial), words = el('input', { id, maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
+        const form = el('form', { class: 'field' }, el('div', { style: 'flex:1 1 12rem' }, el('label', { for: id }, 'In your own words'), words), el('button', { class: 'btn' }, 'Next'));
+        const hint = el('p', { class: 'say-so', role: 'status' });
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = words.value.trim(), clear = new Set(text.toLowerCase().match(/\p{L}{2,}/gu)).size > 1;
+          if (clear || (hint.textContent && text)) return choose(text);     // asked once, then their own words stay as they are
+          hint.textContent = 'Write a few words, so your teacher understands.'; words.focus();
+        });
+        own.parentNode.replaceWith(form, hint); words.focus();
+      });
+      const choices = options.filter(Boolean).map(pick);
+      holder.append(el('p', {}, title), el('p', { class: 'actions' }, choices, own));
+      box.append(holder);
+      choices[0].focus({ preventScroll: true });
+    }
+    const reason = () => ask('Right. What went wrong the first time?', [q.idea && (/^i\b/i.test(q.idea) ? 'I' + q.idea.slice(1) : 'I thought ' + q.idea), 'I rushed', 'I misread the question', 'I didn\u2019t know how'], (text) => { why = text; remember({ why }); next(); });
+
+    function next() {
+      if (!twin) return finish({ kind: 'fixed', why, tries });
+      box.append(el('p', {}, 'Now one like it, to see if it stuck:'), el('p', { class: 'big' }, el('span', { class: 'todo' }, twin.ask)));
+      const input = answerBox(true); input.focus({ preventScroll: true }); return input;
+    }
+
+    /* After a reload in the middle, the student carries on from the same place. */
+    function start() {
+      tries = past.tries || 0;
+      if (!past.fixed) return answerBox(false);
+      box.append(el('p', { class: 'field' }, el('span', { class: 'blue' }, past.fixed), tick()));
+      if (!past.why) { reason(); return null; }
+      why = past.why; box.append(el('p', { class: 'blue' }, why)); return next();
+    }
+    return { box, first: start() };
+  }
+
+  /* What the student writes on the paper, in words the teacher can read without looking anything up. */
+  const paperLine = (r) => ({ done: '\u2605 ', fixed: '\u2713 ', help: '\u2606 ' })[r.kind] + (r.why || '');
+
+  async function copy(text, button) {
+    const old = button.textContent;
+    try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
+    catch (e) { window.prompt('Copy this:', text); }
+    setTimeout(() => { button.textContent = old; }, 1600);
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* still works online */ }));
+  }
+  window.UI = { $, el, store, tick, cross, gradeCircle, gradeText, fixer, paperLine, copy };
+})();

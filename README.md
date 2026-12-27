@@ -1,0 +1,62 @@
+# Fix First
+
+**Fix one mistake. Then see your grade.**
+
+It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong, does one like it, and then the grade opens.
+
+It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
+
+**Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute.
+
+![The student types the old wrong answer again, and the page says: it looks like you took off $20, not 20%.](pictures/the-page-notices.png)
+
+The teacher's side is one printed card. Find the grade, go across to the mistake worth fixing, and write that code on the paper.
+
+![The teacher's code card.](pictures/the-code-card.png)
+
+## Where it stands
+
+No school has used it yet. A small test with adults runs until December 28, 2026. Its rules are in [TEST-PLAN.md](TEST-PLAN.md), written before any invitation was sent.
+
+## Run it on your own computer
+
+```
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Pages
+
+| Page | What it is for |
+|---|---|
+| `index.html` | Try the idea on a marked test |
+| `student.html` | Type a code, fix one mistake, see the grade |
+| `teacher.html` | The code card, the test (paste it, one question on each line), and the class link |
+| `test.html` | A five-minute test: half get the grade first, half fix a mistake first |
+| `collect.html` | Adds up the result codes from that test |
+
+## How the code works
+
+Four signs hold a grade, the question to fix and a check, mixed up with a key from the teacher's card. If one sign was read wrongly, the page suggests the code it probably was. Codes never use 0, O, 1 or I.
+
+The right answers are stored scrambled in the class link. This stops a quick look. It would not stop a programmer.
+
+`js/sums.js` works out plain sums and simple equations, and writes new ones with different numbers for each student. For a question in words, the teacher types the answer, and it looks for the sum behind it. The teacher confirms. It never guesses an answer from words.
+
+It also knows 14 usual mistakes, like taking the small digit from the big one. It suggests a comment for them, tells a student who makes one again, and never uses a new question where the usual mistake would give the right answer. After two different tries it works out a first step, such as 503 − 200 = 303 for 503 − 278.
+
+## Run the checks
+
+```
+node --test tests/*.test.js
+node tests/measure.js codes
+node tests/measure.js practice
+node tests/measure.js words
+```
+
+The last three print the numbers in the write-up: wrongly copied codes, practice questions where the usual mistake would pass, and how often the page finds the right sum. The last one reads 300 questions from [SVAMP](https://github.com/arkilpatel/SVAMP) (MIT) over the internet.
+
+## Thanks
+
+[lz-string](https://github.com/pieroxy/lz-string) and [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Typefaces Andika, Caveat and Patrick Hand (SIL Open Font License 1.1). Their notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).

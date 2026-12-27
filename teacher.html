@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For teachers | Fix First</title>
+<meta name="description" content="Print one code card and use it for every test. Write four signs where the grade goes, and students correct a mistake before the grade opens.">
+<meta name="theme-color" content="#c3d6e4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="index.html">Fix First</a>
+  <nav aria-label="Pages"><a href="student.html">I have a code</a><a href="teacher.html" aria-current="page">For teachers</a></nav>
+</header>
+<main class="wrap">
+  <div class="stack no-print">
+    <h1>For teachers</h1>
+    <ol class="steps three">
+      <li><p><b>Once a term:</b> print your code card. It works for every test.</p></li>
+      <li><p><b>Each test:</b> paste your questions, check what the page fills in, and send the class one link.</p></li>
+      <li><p><b>Each paper:</b> write your comments, then four signs from the card where the grade goes, or stick on a printed label. Leave out ticks and points, because students can count them.</p></li>
+    </ol>
+  </div>
+
+  <section class="gap stack" aria-labelledby="h-card">
+    <h2 id="h-card">Your code card</h2>
+    <p class="no-print">Find the grade, go across to the one mistake you want fixed, and write that code on the paper. Keep the real grade in your own book, as always.</p>
+    <div class="sheet stack">
+      <form class="field no-print" id="lookup">
+        <div style="flex:0 1 7rem"><label for="look-mark">Grade</label><input id="look-mark" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div style="flex:0 1 11rem"><label for="look-q">Question to fix</label><select id="look-q"></select></div>
+        <div><span class="label">Write this</span><output class="red exact" id="look-code" for="look-mark look-q"></output></div>
+      </form>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-card"><table class="card"><thead id="card-head"></thead><tbody id="card-body"></tbody></table></div>
+      <p class="print-only">Write a code from the box where the grade goes. On the papers that come back: &#9733; means fixed, &#9734; means still working on it.</p>
+      <p class="actions no-print"><button class="btn" type="button" id="print">Print the card</button><button class="btn plain" type="button" id="new-card">Make a new card</button></p>
+      <p><b class="card-name"></b><span class="no-print">. Make all your tests on this device, so they match this card. To work on another computer, copy your private link at the bottom. Students can use any phone.</span></p>
+      <details class="no-print"><summary>Change the card: half points, more questions, two codes in a box</summary><div class="stack">
+      <div class="field">
+        <div style="flex:0 1 9rem"><label for="top">Highest grade</label><input id="top" type="number" min="1" max="100" inputmode="numeric"></div>
+        <div style="flex:0 1 9rem"><label for="cols">Most questions</label><input id="cols" type="number" min="1" max="20" inputmode="numeric"></div>
+        <p><label class="check"><input type="checkbox" id="half"> Half points</label></p>
+        <p><label class="check"><input type="checkbox" id="pairs"> Two codes in each box</label></p>
+      </div>
+      <p class="note">With two codes, students with the same grade can't always tell by comparing papers. Make a new card each term, so nobody learns the codes. Pale columns are for tests with more questions.</p>
+      </div></details>
+      <details class="no-print" id="labels-box"><summary>Got a printer? Print labels instead of copying codes</summary>
+        <div class="stack"><p>Type one line for each paper, in the order of your pile: the grade, a space, then the question to fix. For full marks, type only the grade. You can add a name. Names are only printed, never saved or sent.</p>
+        <div class="field"><div style="flex:0 1 12rem"><label for="pile">Your pile</label><textarea id="pile" rows="6" ></textarea></div><p><button class="btn" type="button" id="print-labels">Print labels</button></p></div>
+        <p class="say-so" id="pile-said" role="status"></p></div></details>
+      <div class="labels" id="labels"></div>
+    </div>
+  </section>
+
+  <section class="gap no-print stack" aria-labelledby="h-test">
+    <h2 id="h-test">This test</h2>
+    <div class="stack" id="example-note"><p id="example-text">These questions are an example. Look around, then start your own. The card above is already yours.</p><p><button class="btn plain" type="button" id="start-new">Start my own test</button></p></div>
+    <div class="sheet stack">
+      <div class="field">
+        <div style="flex:1 1 14rem"><label for="title">Name of the test</label><input id="title" maxlength="60" autocomplete="off"></div>
+        <div style="flex:0 1 9rem"><label for="total">Full grade</label><input id="total" type="number" min="1" max="100" inputmode="numeric"></div>
+      </div>
+      <details id="paste-box"><summary>Paste the whole test at once</summary>
+        <div class="stack"><p>One question on each line. Sums and simple equations fill in their own answer, a comment and the usual wrong idea. For a question in words, type the answer, and the page finds the sum behind it.</p>
+        <div><label for="many">Your questions</label><textarea id="many" rows="5" placeholder="1. 48 &minus; 19&#10;2. Solve 3x + 5 = 20&#10;3. A $50 bag is 20% off. What do you pay?"></textarea></div>
+        <p><button class="btn" type="button" id="add-many">Add these questions</button></p></div></details>
+      <p class="say-so" id="many-said" role="status"></p>
+      <div id="questions"></div>
+      <p><button class="btn plain small" type="button" id="add-question">Add a question</button></p>
+    </div>
+  </section>
+
+  <section class="gap no-print stack" aria-labelledby="h-share">
+    <h2 id="h-share">Send it to the class</h2>
+    <p id="share-said" role="status"></p>
+    <div class="two" id="share">
+      <div class="stack">
+        <p>The link holds the questions and comments. It holds no grades, and the right answers are scrambled.</p>
+        <p class="actions"><button class="btn" type="button" id="copy-link">Copy the class link</button><a class="btn plain" id="open-link" target="_blank" rel="noopener">See what students see</a></p>
+        <h3>When the papers come back</h3>
+        <p><span class="blue">&#9733; I thought 20% off means $20 off</span><br>A star means the student fixed it, and got another one like it right.</p>
+        <p><span class="blue">&#9734; I misread the question</span><br>An open star means still working on it. These are the students to sit with.</p>
+        <p><span class="blue">&#10003; I rushed</span><br>A tick means corrected, but this question had no second one.</p>
+      </div>
+      <div class="stack"><p>Or let them scan this from the board.</p><div class="qr" id="qr"></div></div>
+    </div>
+  </section>
+</main>
+<footer class="no-print"><div class="wrap stack"><p>Your card and test are saved on this device only. To open them on another one, copy a private link. It holds the answers, so don't send it to students.</p><p><button class="btn plain small" type="button" id="copy-mine">Copy a private link</button></p></div></footer>
+<script src="vendor/lz-string.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/sums.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>
