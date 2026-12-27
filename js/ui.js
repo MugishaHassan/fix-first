@@ -45,10 +45,14 @@
   /* The heart of it: correct one mistake, say what went wrong, do one like it.
      Calls finish({kind, why, tries}). kind is 'done', 'fixed' if there was no second question, or 'help' if it stays hard. Nobody is ever locked out. */
   let serial = 0;
-  function fixer(cardId, q, finish, memo) {
+  /* how.asks: the student first says what they wrote, so the comment fits. how.oneTap: ready sentences at once, as in the friends' test. */
+  function fixer(cardId, q, finish, memo, how = {}) {
     const box = el('div', { class: 'fix' });
     const twin = FF.oneMore(cardId, q, window.Sums);
-    let why = '', tries = 0;
+    let why = '', tries = 0, wrote;
+    const tidy = (text) => String(text || '').toLowerCase().replace(/[\s$\u20ac\u00a3]/g, '');
+    // $30 on the paper and 30 on the phone are the same answer, so that is no new try.
+    const asBefore = (text) => !!wrote && (tidy(text) === tidy(wrote) || FF.isRight(cardId, FF.sealAnswers(cardId, wrote), text));
     const past = (memo && memo.past) || {}, remember = (more) => { if (memo) memo.save(Object.assign(past, more)); };
 
     /* If the answer is what the usual wrong way gives, say so: "It looks like you took off $20, not 20%." */
@@ -78,8 +82,9 @@
         }
         // Only a different, real try counts. Any two numbers open the way out, so still nobody is locked out.
         if (FF.wantsNumber(sealed) && !FF.isNumber(answer.value)) { said.textContent = window.Sums && Sums.solve(answer.value) != null ? 'That\u2019s the calculation. Now work it out.' : 'This answer is a number. Make your best guess.'; answer.select(); return; }
-        const given = answer.value.toLowerCase().replace(/\s/g, '');
-        if (tried.has(given)) { said.textContent = 'You already tried that one. Try something else.'; answer.select(); return; }
+        const given = tidy(answer.value);
+        const again = !second && asBefore(answer.value);
+        if (again || tried.has(given)) { said.textContent = again ? 'That\u2019s what you wrote before. Try something else.' : 'You already tried that one. Try something else.'; answer.select(); return; }
         tried.add(given); here++; tries++; remember({ [part]: [...tried], tries });
         if (here === 2) way.hidden = false;
         const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
@@ -99,6 +104,51 @@
       return answer;
     }
 
+    /* Everyone sent to this question gets the same comment, but not everyone made the same mistake. So ask first. */
+    function before() {
+      const id = 'wrote-' + (++serial), input = el('input', { class: 'answer', id, autocomplete: 'off', enterkeyhint: 'next', maxlength: '40' });
+      const go = (text) => {
+        wrote = text; remember({ wrote }); holder.remove();
+        if (text && FF.isRight(cardId, q.sealed, text)) { box.append(el('p', { class: 'field' }, el('span', { class: 'blue' }, text), tick(true))); remember({ fixed: text }); return reason(); }
+        reply(); answerBox(false).focus({ preventScroll: true });
+      };
+      const form = el('form', { class: 'field' }, el('div', {}, el('label', { for: id }, 'What did you write on your paper?'), input), el('button', { class: 'btn' }, 'Next'));
+      form.addEventListener('submit', (e) => { e.preventDefault(); if (input.value.trim()) go(input.value.trim()); else input.focus(); });
+      const holder = el('div', { class: 'stack' }, form, el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: () => go('') }, 'I left it empty')));
+      box.append(holder);
+      return input;
+    }
+    /* The teacher typed the comment for the usual mistake. Only a student who made that one gets it. */
+    function reply() {
+      const usual = window.Sums && Sums.slip(q.ask, q.sum), mine = wrote && oldWay(false, wrote);
+      if (wrote) box.append(el('p', {}, 'You wrote ', el('s', { class: 'blue' }, wrote)));
+      box.append(q.comment && (mine || !usual) ? el('p', { class: 'red' }, q.comment) : mine ? el('p', { class: 'red' }, mine.trim()) : el('p', {}, 'Read the red comment on your paper. Then try again.'));
+    }
+
+    /* A line for their own words. Asked once for a few real words, then it stays as they wrote it. */
+    function line(title, done) {
+      const id = 'why-' + (++serial), words = el('input', { id, maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
+      const hint = el('p', { class: 'say-so', role: 'status' }); let asked = false;
+      const form = el('form', { class: 'field' }, el('div', { style: 'flex:1 1 12rem' }, el('label', { for: id }, title), words), el('button', { class: 'btn' }, 'Next'));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = words.value.trim(), clear = new Set(text.toLowerCase().match(/\p{L}{2,}/gu)).size > 1;
+        if (clear || (asked && text)) return done(text);
+        asked = true; hint.textContent = 'Write a few words, so your teacher understands.'; words.focus();
+      });
+      return { form, hint, words };
+    }
+
+    /* Explaining is the part that helps, so their own words come first. Ready sentences are only ideas, and they can change them. */
+    function tell(title, ideas, done) {
+      const { form, hint, words } = line('In your own words', (text) => { holder.replaceWith(el('p', { class: 'blue' }, text)); done(text); });
+      words.placeholder = 'I thought\u2026';
+      const idea = (text) => el('button', { class: 'btn plain small', type: 'button', onclick: () => { words.value = text; hint.textContent = 'Not quite it? Change the words.'; words.focus(); } }, text);
+      const more = el('p', { class: 'actions' }, el('button', { class: 'btn plain small', type: 'button', onclick: () => more.replaceChildren(...ideas.filter(Boolean).map(idea)) }, 'Give me ideas'));
+      const holder = el('div', { class: 'stack' }, el('p', {}, title), form, hint, more);
+      box.append(holder); words.focus({ preventScroll: true });
+    }
+
     /* One tap, or a few words of their own. */
     function ask(title, options, done) {
       const holder = el('div', { class: 'stack' });
@@ -106,15 +156,7 @@
       const pick = (text) => el('button', { class: 'btn plain small', type: 'button', onclick: () => choose(text) }, text);
       const own = el('button', { class: 'btn plain small', type: 'button' }, 'Something else');
       own.addEventListener('click', () => {
-        const id = 'why-' + (++serial), words = el('input', { id, maxlength: '80', autocomplete: 'off', enterkeyhint: 'done' });
-        const form = el('form', { class: 'field' }, el('div', { style: 'flex:1 1 12rem' }, el('label', { for: id }, 'In your own words'), words), el('button', { class: 'btn' }, 'Next'));
-        const hint = el('p', { class: 'say-so', role: 'status' });
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const text = words.value.trim(), clear = new Set(text.toLowerCase().match(/\p{L}{2,}/gu)).size > 1;
-          if (clear || (hint.textContent && text)) return choose(text);     // asked once, then their own words stay as they are
-          hint.textContent = 'Write a few words, so your teacher understands.'; words.focus();
-        });
+        const { form, hint, words } = line('In your own words', choose);
         own.parentNode.replaceWith(form, hint); words.focus();
       });
       const choices = options.filter(Boolean).map(pick);
@@ -122,7 +164,7 @@
       box.append(holder);
       choices[0].focus({ preventScroll: true });
     }
-    const reason = () => ask('Right. What went wrong the first time?', [q.idea && (/^i\b/i.test(q.idea) ? 'I' + q.idea.slice(1) : 'I thought ' + q.idea), 'I rushed', 'I misread the question', 'I didn\u2019t know how'], (text) => { why = text; remember({ why }); next(); });
+    const reason = () => (how.oneTap ? ask : tell)('Right. What went wrong the first time?', [q.idea && (/^i\b/i.test(q.idea) ? 'I' + q.idea.slice(1) : 'I thought ' + q.idea), 'I rushed', 'I misread the question', 'I didn\u2019t know how'], (text) => { why = text; remember({ why }); next(); });
 
     function next() {
       if (!twin) return finish({ kind: 'fixed', why, tries });
@@ -133,6 +175,8 @@
     /* After a reload in the middle, the student carries on from the same place. */
     function start() {
       tries = past.tries || 0;
+      wrote = past.wrote;
+      if (!past.fixed && how.asks) { if (wrote === undefined) return before(); reply(); }
       if (!past.fixed) return answerBox(false);
       box.append(el('p', { class: 'field' }, el('span', { class: 'blue' }, past.fixed), tick()));
       if (!past.why) { reason(); return null; }

@@ -97,7 +97,7 @@
 
   function fixOne(wrong) {
     const q = sealed.questions[run.fixed];
-    const work = fixer(ID, q, (r) => { run.tries = Math.min(7, r.tries); run.help = r.kind === 'help' ? 1 : 0; keepRun('fixed'); results(wrong, true); });
+    const work = fixer(ID, q, (r) => { run.tries = Math.min(7, r.tries); run.help = r.kind === 'help' ? 1 : 0; keepRun('fixed'); results(wrong, true); }, null, { oneTap: true });
     show(el('h1', {}, 'Fix question ' + (run.fixed + 1) + ' first'), el('p', {}, 'Then your grade opens.'),
       el('div', { class: 'sheet stack' }, el('p', { class: 'field' }, cross(), el('span', { class: 'big' }, el('span', { class: 'todo' }, q.ask))), el('p', { class: 'red' }, q.comment), work.box));
   }

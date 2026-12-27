@@ -29,11 +29,11 @@
   const marks = () => Array.from({ length: t.half ? t.top * 2 + 1 : t.top + 1 }, (_, i) => (t.half ? i / 2 : i));
   function drawCard() {
     const columns = Array.from({ length: t.cols }, (_, i) => i + 1).concat(0);
-    $('#card-head').replaceChildren(el('tr', {}, el('th', { scope: 'col' }, 'Grade'), columns.map((c) => el('th', { scope: 'col', class: c > t.questions.length ? 'spare' : null }, c ? 'Fix ' + c : 'Nothing to fix'))));
+    $('#card-head').replaceChildren(el('tr', {}, el('th', { scope: 'col' }, 'Grade'), columns.map((c) => el('th', { scope: 'col', class: c > t.questions.length ? 'spare' : null }, c ? 'Fix ' + c : 'Just the grade'))));
     $('#card-body').replaceChildren(...marks().map((mark) => el('tr', {}, el('th', { scope: 'row' }, String(mark)),
       columns.map((question) => el('td', { class: question > t.questions.length ? 'spare' : null }, FF.encode(t.id, { mark, question, half: t.half }), t.pairs ? [el('br', {}), FF.encode(t.id, { mark, question, half: t.half, second: true })] : null)))));
     const pick = $('#look-q'), old = pick.value;
-    pick.replaceChildren(...columns.filter((c) => c <= t.questions.length).map((c) => el('option', { value: String(c) }, c ? 'Question ' + c : 'Nothing to fix')));
+    pick.replaceChildren(...columns.filter((c) => c <= t.questions.length).map((c) => el('option', { value: String(c) }, c ? 'Question ' + c : 'Just the grade')));
     pick.value = old !== '' && Number(old) <= t.questions.length ? old : '1';
     $('#look-mark').max = t.top; $('#look-mark').step = t.half ? '0.5' : '1';
     const last = t.questions.length;
@@ -114,7 +114,7 @@
         inputs[key] = input;
         return el('div', {}, el('label', { for: id }, label), input);
       };
-      const fields = el('div', { class: 'grid' }, box('ask', 'Question'), box('answer', 'Right answer, or the calculation', '31, or 3 \u00d7 12 \u2212 5'), box('comment', 'The comment you would write in red', '', true), box('idea', 'The wrong idea behind it, as a student would say it', 'I thought\u2026 20% off means $20 off', true));
+      const fields = el('div', { class: 'grid' }, box('ask', 'Question'), box('answer', 'Right answer, or the calculation', '31, or 3 \u00d7 12 \u2212 5'), box('comment', 'Your comment for the usual mistake', '', true), box('idea', 'The wrong idea behind it, as a student would say it', 'I thought\u2026 20% off means $20 off', true));
       const more = el('details', {}, el('summary', {}, 'More, if you want'), el('div', { class: 'grid' },
         box('help', 'How to do it, shown after two tries'), el('div', {}), box('twin', 'Your own question like it'), box('twinAnswer', 'Its right answer')));
       tell();

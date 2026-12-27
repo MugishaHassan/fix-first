@@ -62,13 +62,12 @@
 
   function fix(d, past = {}) {
     keepPlace(d.code, past);
-    const q = test.questions[d.question - 1], work = fixer(test.id, q, (r) => reveal(d, r), { past, save: (p) => keepPlace(d.code, p) });
+    const q = test.questions[d.question - 1], work = fixer(test.id, q, (r) => reveal(d, r), { past, save: (p) => keepPlace(d.code, p) }, { asks: true });
     show(
       el('h1', {}, 'Fix question ' + d.question + ' first'),
       el('p', {}, 'Then your grade opens. If you get stuck, it opens anyway.'),
       el('div', { class: 'sheet stack' },
         el('p', { class: 'field' }, cross(), el('span', { class: 'big' }, el('span', { class: 'todo' }, q.ask))),
-        el('p', { class: q.comment ? 'red' : null }, q.comment || 'This one was wrong on your test. Try it again.'),
         work.box),
       el('p', { class: 'note' }, 'Stuck? Ask a friend or your teacher. That counts too.'),
       el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: askCode }, 'Type a different code')));
@@ -105,7 +104,7 @@
     leavePlace();
     const circle = gradeCircle(d.code), help = r && r.kind === 'help';
     show(
-      el('h1', {}, !r ? 'Nothing to fix. Here is your grade.' : help ? 'Here is your grade' : 'Fixed. Here is your grade.'),
+      el('h1', {}, !r ? (d.mark === test.total ? 'Nothing to fix. Here is your grade.' : 'Here is your grade') : help ? 'Here is your grade' : 'Fixed. Here is your grade.'),
       el('div', { class: 'sheet stack' },
         el('div', { class: 'test-head' }, el('p', { class: 'big' }, test.title), circle.box),
         r ? el('p', {}, 'Write this on your paper, beside question ' + d.question + ':') : '',

@@ -2,13 +2,13 @@
 
 **Fix one mistake. Then see your grade.**
 
-It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong, does one like it, and then the grade opens.
+It's easy to look at the grade and skip the comments. Fix First puts the grade last. The teacher prints one card of codes and writes four signs on each paper test instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens.
 
 It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
 
 **Try it: https://mugishahassan.github.io/fix-first/** Correct question 3 on Amina's test. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (one minute, no sound).
 
-![Three phone screens. One: the student types the old wrong answer again, and the page says it looks like you took off $20, not 20%. Two: the student says what went wrong. Three: a new question like it.](pictures/2-three-small-steps.png)
+![Three phone screens. One: the student has typed what they wrote, $30, so the page shows the comment for that mistake. Two: the student says what went wrong in their own words. Three: a new question like it.](pictures/2-three-small-steps.png)
 
 The teacher's side is one printed card. Find the grade, go across to the mistake worth fixing, and write that code on the paper.
 
@@ -44,7 +44,7 @@ The right answers are stored scrambled in the class link. This stops a quick loo
 
 `js/sums.js` works out plain calculations and simple equations, and writes new ones with new numbers. For a question in words, the teacher types the answer, and it looks for the calculation behind it. The teacher confirms. It never guesses an answer from words.
 
-It also knows 14 usual mistakes, like taking the small digit from the big one. It suggests a comment for them, tells a student who makes one again, and never uses a new question where the usual mistake would give the right answer. After two different tries it works out a first step, such as 503 − 200 = 303 for 503 − 278.
+It also knows 14 usual mistakes, like taking the small digit from the big one. It suggests a comment for them, shows that comment only to students who made the mistake, tells a student who makes it again, and never uses a new question where the usual mistake would give the right answer. After two different tries it works out a first step, such as 503 − 200 = 303 for 503 − 278.
 
 ## Run the checks
 

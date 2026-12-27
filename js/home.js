@@ -9,7 +9,7 @@
   function draw() {
     const circle = gradeCircle(code), list = el('ol', { class: 'qs' });
     ex.questions.forEach((q, i) => {
-      if (q.right) return list.append(el('li', {}, el('span', {}, q.ask), el('span', { class: 'blue wrote' }, q.wrote), el('span', {})));   // no ticks: students could count them
+      if (i !== ex.question - 1) return list.append(el('li', {}, el('span', {}, q.ask), el('span', { class: 'blue wrote' }, q.wrote), el('span', {})));   // no ticks: students could count them
       const wrote = el('span', { class: 'blue wrote' }, q.wrote);
       const fix = fixer(ex.id, sealed.questions[i], (r) => {
         wrote.classList.add('old');
@@ -18,6 +18,7 @@
           el('p', { role: 'status' }, 'Amina got ' + grade + '. Beside question 3 she writes:'),
           el('p', { class: 'blue' }, paperLine(r)),
           el('p', {}, r.kind === 'done' ? 'A filled star means fixed, and her teacher can read what she was thinking.' : 'An open star means she is still working on it, so her teacher knows to help.'),
+          el('p', {}, 'She lost points somewhere else too. Can you find the other mistake?'),
           el('button', { class: 'btn plain small', type: 'button', onclick: draw }, 'Start again'));
         if (circle.box.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' });
       });

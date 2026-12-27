@@ -203,13 +203,13 @@
   /* The marked test on the home page. It is also the example on the teacher and student pages.
      Where the answer is a sum, the page works it out and can write the question again with new numbers. */
   const EXAMPLE = {
-    id: 'example', title: 'Math test', total: 10, half: false, name: 'Amina', mark: 8, question: 3,
+    id: 'example', title: 'Math test', total: 10, half: false, name: 'Amina', mark: 6, question: 3,   // two wrong, but only one is marked, so the paper doesn't give the grade away
     questions: [
       { ask: 'Solve 3x + 5 = 20', wrote: 'x = 5', right: true, answer: '5', comment: 'Take away the 5 before you divide.' },
       { ask: '3/4 + 1/8', wrote: '7/8', right: true, answer: '7/8', comment: 'Cut both into eighths first.' },
       { ask: 'A $50 bag is 20% off. What do you pay?', wrote: '$30', right: false, answer: '40', sum: '50 \u2212 50 \u00d7 20 \u00f7 100', comment: 'You took off $20. Take off 20%.', idea: '20% off means $20 off', help: '10% of 50 is 5, so 20% is 10. Now take that off $50.' },
       { ask: '3 hours at 40 mph. How far?', wrote: '120 miles', right: true, answer: '120', sum: '3 \u00d7 40', comment: 'Distance is speed times time.' },
-      { ask: '0.3 \u00d7 0.2', wrote: '0.06', right: true, answer: '0.06', comment: 'Count the decimal places in both numbers.' },
+      { ask: '0.3 \u00d7 0.2', wrote: '0.6', right: false, answer: '0.06', comment: 'Count the decimal places in both numbers.' },
     ],
   };
 
