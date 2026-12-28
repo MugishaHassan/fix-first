@@ -6,7 +6,7 @@
 
 **You get three seconds with a marked test. Do you catch the grade? And the comment?** [Turn it over yourself](https://mugishahassan.github.io/fix-first/), or try it on a friend. I made that paper up to show the problem: the grade is hard to miss, and the comment is easy to miss.
 
-## The problem
+## Inspiration
 
 You get a test back. You look at the number. You put the paper in your bag.
 
@@ -17,7 +17,7 @@ The comment was the part that could help you. But there are signs that the grade
 
 Schools still need grades. **So what if the grade had to wait?**
 
-## How it works
+## What it does
 
 Question 3 on Amina's test: *A $50 bag is 20% off. What do you pay?* She wrote $30. Her teacher marks that one mistake and writes, "You took off $20. Take off 20%." Where the grade goes, the teacher writes a code: **N8H8**.
 
@@ -42,7 +42,7 @@ Now her grade opens: 6 out of 10.
 
 [Correct Amina's test yourself](https://mugishahassan.github.io/fix-first/#demo) in a minute, [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (93 seconds), or [read the code](https://github.com/MugishaHassan/fix-first).
 
-## No phones in class? Use the blackboard
+### No phones in class? Use the blackboard
 
 By early 2026, [58% of the world's education systems](https://unesdoc.unesco.org/ark:/48223/pf0000399897) restricted phones in schools. So instead of a code, the teacher can write a number, **122**, and put a new question on the board.
 
@@ -54,7 +54,7 @@ This is the easy case. A small answer, like 5, can't hide the grade, so then the
 
 The teacher's page writes the new questions and the list of numbers. At the end of the lesson the answers go up, so everyone gets their grade. [See the board for Amina's test](https://mugishahassan.github.io/fix-first/teacher.html#board-part).
 
-## What it asks of the teacher
+### What it asks of the teacher
 
 ![Each paper gets one comment and one code. The code comes from a printed card: find the grade, 6, go across to question 3, and copy N8H8. The next test gets a new card.](pictures/4-one-card-for-the-teacher.png)
 
@@ -64,35 +64,30 @@ The teacher's page writes the new questions and the list of numbers. At the end 
 
 In Uganda, where I live, government secondary schools have [75 students for every classroom](https://www.education.go.ug/wp-content/uploads/2026/01/UGANDAS-EDUCATION-STATISTICAL-ABSTRACT_2025.pdf). That's why Fix First asks for one good comment on each paper. It needs no accounts and no names, and after the first visit it works without internet.
 
-## What is different
+### What is different
 
 Some teachers already hold grades back for a day, or ask for corrections. But a day's wait doesn't make anyone correct a mistake, and corrections need marking again. Here the grade waits until the student has corrected the mistake or tried twice, and the answer is checked at once.
 
 The closest idea I found is [a master's course in Glasgow](https://doi.org/10.1080/02602938.2015.1030588), where students wrote about their feedback and one year's grades were held back too. I searched for one day, so I don't claim to be first.
 
-## Does it work?
+## How I built it
 
-**I don't know yet if students learn more.** [A different Scottish study, from 2021,](https://doi.org/10.1177/1475725721999958) comes closest to an answer. One year's students got their comments first and their grades later, and their next report rose by 1.4 points on a 23-point scale. The year before got both together, with no such rise. Those were different students, at a university, so it's a hint, not proof.
+It's a website with no server and no accounts. I used plain JavaScript, HTML and CSS, so it opens on any phone with a browser.
 
-**So far, one student has gone through it,** on December 28, in the first year of secondary school. They had left one question empty on paper, so no real wrong answer has been corrected with it yet. On the page they got that question right, and then a new one like it, both on the first try, in about two minutes. Asked about next time, they didn't mind whether they fix first or see their grade at once. A teacher I showed it to liked it, and about five friends, aged 17 to 23, got through an earlier version of the example without getting stuck. That tells me the page works, not that anyone learns more.
+- **The code** holds the grade, the question to fix and a check for copying mistakes, all mixed up. Each test gets a new card, so students can't learn what a code means.
+- **The sums** come from a part that works out the teacher's question, knows 14 usual mistakes, and writes a new question with new numbers.
+- **The board** uses steps of 11. That's why, on a test out of 10, a right answer leaves two matching digits.
 
-**The parts I could check without students:**
+I also used lz-string, qrcode-generator, and the typefaces Andika, Caveat and Patrick Hand.
 
-- I miscopied codes in 42,336 ways. 71 of them, about 1 in 600, opened a wrong grade.
-- In 6,400 new questions of 16 kinds, the usual mistake never gave the right answer.
-- For 300 word problems from a public collection, kept apart from the ones I had tuned it on, the page found the right calculation first for 283.
+## Challenges I ran into
 
-**Two counts with adults were still open when I sent this in,** so there's no result here yet. In one, half see their grade at once, and half fix a mistake first. The second half has to practise and the first half may skip it, so even a win can't show that waiting for the grade is what helped. The other counts what people catch in the three-second look. I wrote [the rules for both](TEST-PLAN.md) before any result came in.
+- **Students could get locked out.** In an early version, a student who couldn't fix the mistake might never see the grade. Now two different tries are enough.
+- **It asked too much of teachers.** The first version needed too much typing. Now they paste the questions and copy one short code onto each paper.
+- **Codes could spell rude words.** So I took out all the vowels.
+- **Phones aren't allowed in many schools.** So I made the blackboard version, where the right answer is the key.
 
-**That needs a school pilot:** two teachers, two classes each, one term. In one class the grade waits for the correction. In the other, the same correction is only asked for. After the first test they swap. I'll change Fix First or stop if:
-
-- making the grade wait gets fewer than 10 extra students in every 100 to finish a correction
-- on the next test, the corrected mistakes come back almost as often as in the other class (less than 10 in 100 fewer)
-- marking takes over 15 seconds a paper more than usual, which is 19 minutes for 75 papers
-- over 3 papers in 10 come back with an open star
-- more students say that getting the test back felt worse than say it felt better
-
-## What it can't do
+### What it can't do
 
 - It checks numbers, fractions and short words, not essays.
 - Students with the same code have the same grade, so the first to finish could tell the others. Printing two codes for each grade makes that rarer.
@@ -100,7 +95,37 @@ The closest idea I found is [a master's course in Glasgow](https://doi.org/10.10
 - On the board, a friend can pass on the answer, and two students with the same question can see who did better. About 1 wrong answer in 11 also leaves matching digits, so a guess can show a wrong grade.
 - No school has used it yet, and I haven't timed a real teacher.
 
-Built with JavaScript, HTML and CSS, lz-string, qrcode-generator, and the typefaces Andika, Caveat and Patrick Hand.
+## Accomplishments that I'm proud of
+
+These are the parts I could check without students:
+
+- I miscopied codes in 42,336 ways. 71 of them, about 1 in 600, opened a wrong grade.
+- In 6,400 new questions of 16 kinds, the usual mistake never gave the right answer.
+- For 300 word problems from a public collection, kept apart from the ones I had tuned it on, the page found the right calculation first for 283.
+
+## Does it work?
+
+**I don't know yet if students learn more.** [A different Scottish study, from 2021,](https://doi.org/10.1177/1475725721999958) comes closest to an answer. One year's students got their comments first and their grades later, and their next report rose by 1.4 points on a 23-point scale. The year before got both together, with no such rise. Those were different students, at a university, so it's a hint, not proof.
+
+**So far, one student has gone through it,** on December 28, in the first year of secondary school. They had left one question empty on paper, so no real wrong answer has been corrected with it yet. On the page they got that question right, and then a new one like it, both on the first try, in about two minutes. Asked about next time, they didn't mind whether they fix first or see their grade at once. A teacher I showed it to liked it, and about five friends, aged 17 to 23, got through an earlier version of the example without getting stuck. That tells me the page works, not that anyone learns more.
+
+**Two counts with adults were still open when I sent this in,** so there's no result here yet. In one, half see their grade at once, and half fix a mistake first. The second half has to practise and the first half may skip it, so even a win can't show that waiting for the grade is what helped. The other counts what people catch in the three-second look. I wrote [the rules for both](TEST-PLAN.md) before any result came in.
+
+## What I learned
+
+- **Waiting isn't enough.** Hiding the grade doesn't make anyone correct a mistake. There has to be one small thing to do, and an answer at once.
+- **A stuck student needs a way out,** and the teacher needs to see who took it.
+- **A page that works isn't proof that students learn.** That needs a fair comparison in real classes.
+
+## What's next for Fix First
+
+**A school pilot,** to find out if students learn more: two teachers, two classes each, one term. In one class the grade waits for the correction. In the other, the same correction is only asked for. After the first test they swap. I'll change Fix First or stop if:
+
+- making the grade wait gets fewer than 10 extra students in every 100 to finish a correction
+- on the next test, the corrected mistakes come back almost as often as in the other class (less than 10 in 100 fewer)
+- marking takes over 15 seconds a paper more than usual, which is 19 minutes for 75 papers
+- over 3 papers in 10 come back with an open star
+- more students say that getting the test back felt worse than say it felt better
 
 <!-- Below this line: how it is made. The text above is the same as in the contest entry. -->
 ---
