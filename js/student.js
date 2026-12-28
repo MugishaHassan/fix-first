@@ -140,8 +140,9 @@
     leavePlace();
     const circle = gradeCircle(d.code), help = r && r.kind === 'help', lost = test.total - d.mark;
     const rest = test.questions.map((q, i) => ({ q, n: i + 1 })).filter((x) => x.n !== d.question && x.q.sealed.length);
+    const search = !help && lost > 0 && rest.length > 0;                        // then that is the big button, not "Next student"
     const more = el('div', { class: 'stack more' }, el('p', {}, (lost === 1 ? '1 point is' : lost + ' points are') + ' missing' + (r ? ', and your teacher marked one mistake' : '') + '. Are there more?'),
-      el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: () => more.replaceWith(others(rest)) }, 'Find my other mistakes')));
+      el('p', {}, el('button', { class: 'btn', type: 'button', onclick: () => more.replaceWith(others(rest)) }, 'Find my other mistakes')));
     show(
       el('h1', {}, !r ? (d.mark === test.total ? 'Nothing to fix. Here is your grade.' : 'Here is your grade') : help ? 'Here is your grade' : 'Fixed. Here is your grade.'),
       el('div', { class: 'sheet stack' },
@@ -149,8 +150,8 @@
         r ? el('p', {}, 'Write this on your paper, beside question ' + d.question + ':') : '',
         r ? el('p', { class: 'blue', style: 'font-size:2rem' }, paperLine(r)) : '',
         r ? el('p', {}, help ? 'An open star means you\u2019re still working on it, and your teacher will know to help. You can type your code again and have another go.' : r.kind === 'done' ? 'A filled star means you fixed it and got another one right.' : 'The tick means you fixed it.') : '',
-        !help && d.mark < test.total && rest.length ? more : ''),
-      el('p', { class: 'actions' }, el('button', { class: 'btn', type: 'button', onclick: askCode }, 'Next student'),
+        search ? more : ''),
+      el('p', { class: 'actions' }, el('button', { class: search ? 'btn plain' : 'btn', type: 'button', onclick: askCode }, 'Next student'),
         r && FF.oneMore(test.id, test.questions[d.question - 1], Sums) ? el('button', { class: 'btn plain', type: 'button', onclick: (e) => keep(test.questions[d.question - 1], e.target) }, 'This is my phone. Test me on this next time') : ''));
     circle.open(gradeText(d.mark, test.total));
     app.focus({ preventScroll: true });

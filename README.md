@@ -8,7 +8,7 @@ It's easy to look at the grade and skip the comments. Fix First puts the grade l
 
 It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
 
-**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (75 seconds, no sound).
+**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (73 seconds, no sound).
 
 ![Three phone screens. One: the student has typed what they wrote, $30, so the page shows the comment for that mistake. Two: the student says what went wrong in their own words. Three: a new question like it.](pictures/2-three-small-steps.png)
 
@@ -26,7 +26,7 @@ She corrects her mistake, writes what went wrong, and does the new question. She
 
 `js/board.js` makes the board and the teacher's list for any test with number answers. Steps of 11 notice every single wrong digit, every pair of neighbouring digits swapped, and every slip of 1 to 10. In 6,000 lines for the board, the usual mistake never left a grade either (`node tests/measure.js board`). Another wrong answer can still leave something that looks like a grade, about 1 time in 11.
 
-The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9, and a sensible guess at the price still leaves 5, 6 and 7. For a test out of 10, at least 4 grades are always possible.
+The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9, and a sensible guess at the price still leaves 5, 6 and 7. For a test out of 10, at least 4 grades are always possible. When an answer is too short to hide a grade, the board gets two or three new questions for it. Two students with the same question can still compare their numbers and see who did better.
 
 ## Where it stands
 
