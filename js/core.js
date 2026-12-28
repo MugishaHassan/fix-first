@@ -229,13 +229,27 @@
       return { ask, sealed, comment: (q.comment || '').trim(), help: (q.help || '').trim(), idea: (q.idea || '').trim().replace(/^i thought( that)?[\s\u2026.]*/i, ''), auto, sum, twin: own ? q.twin.trim() : '', twinSealed: own ? twinSealed : [] };
     }) };
   }
-  /* One more like it, with fresh numbers when the page can make them. Returns {ask, sealed} or null. */
-  function oneMore(cardId, q, Sums) {
-    const seed = (root.crypto || globalThis.crypto).getRandomValues(new Uint32Array(1))[0];
+  /* One more like it, with fresh numbers when the page can make them. Returns {ask, sealed} or null.
+     With a pick, the same pick always gives the same question. That is how a star can be checked. */
+  function oneMore(cardId, q, Sums, pick) {
+    const seed = pick == null ? chance() : hash('pick' + pick, keyOf(cardId))[0];
     const n = Sums && (q.auto ? Sums.another(q.ask, seed) : q.sum ? Sums.story(q.ask, q.sum, seed) : null);
-    return n ? { ask: n.ask, sealed: sealAnswers(cardId, n.answer), sum: n.sum } : q.twin ? { ask: q.twin, sealed: q.twinSealed } : null;
+    return n ? { ask: n.ask, sealed: sealAnswers(cardId, n.answer), sum: n.sum, answer: n.answer } : q.twin ? { ask: q.twin, sealed: q.twinSealed } : null;
   }
 
-  const FF = { SIGNS, LETTERS, DIGITS, MAX_STEP, MAX_QUESTIONS, hash, encode, decode, forms, sealAnswers, isRight, wantsNumber, isNumber, canSimplify, readAnswer, oneMore, pack, unpack, newId, limitsOf, packTrial, unpackTrial, packInvite, unpackInvite, EXAMPLE, sealTest };
+  /* ---- the star on the paper: three signs after it, so a teacher can see that it was earned ----
+     They hold which new question the student got, and a check that fits only this code on this test.
+     Made-up signs pass about 1 time in 30. A friend with the same code can lend theirs, but then two papers show the same signs. */
+  const PICKS = 800, FITS = 30, chance = () => (root.crypto || globalThis.crypto).getRandomValues(new Uint32Array(1))[0];
+  const newPick = () => chance() % PICKS;
+  const starCheck = (cardId, code, pick) => hash('star' + cleanCode(code) + '.' + pick, keyOf(cardId))[0] % FITS;
+  const star = (cardId, code, pick) => packSigns(pick * FITS + starCheck(cardId, code, pick), 3);
+  function readStar(cardId, code, text) {
+    const n = readSigns(text, 3); if (n == null) return null;
+    const pick = Math.floor(n / FITS);
+    return pick < PICKS && n % FITS === starCheck(cardId, code, pick) ? pick : null;
+  }
+
+  const FF = { SIGNS, LETTERS, DIGITS, MAX_STEP, MAX_QUESTIONS, hash, encode, decode, forms, sealAnswers, isRight, wantsNumber, isNumber, canSimplify, readAnswer, oneMore, pack, unpack, newId, limitsOf, packTrial, unpackTrial, packInvite, unpackInvite, newPick, star, readStar, EXAMPLE, sealTest };
   if (typeof module !== 'undefined' && module.exports) module.exports = FF; else root.FF = FF;
 })(typeof window !== 'undefined' ? window : globalThis);

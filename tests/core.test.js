@@ -154,3 +154,26 @@ test('one wrong sign, or two swapped signs, gets a "Did you mean"', () => {
   }
   assert.ok(right / all > 0.9, `${right} of ${all}`);
 });
+
+test('a star can be checked: it fits its own code, and shows the question the student got', () => {
+  const t = FF.sealTest(FF.EXAMPLE, Sums), code = FF.encode(t.id, FF.EXAMPLE), other = FF.encode(t.id, { mark: 7, question: 3 });
+  let lent = 0;
+  for (let pick = 0; pick < 800; pick++) {
+    const s = FF.star(t.id, code, pick);
+    assert.match(s, /^[2-9B-DF-HJ-NP-TV-Z]{3}$/);
+    assert.equal(FF.readStar(t.id, code, s), pick);
+    assert.equal(FF.readStar(t.id, code.toLowerCase(), ' ' + s.toLowerCase()), pick);
+    if (FF.readStar(t.id, other, s) != null) lent++;
+  }
+  assert.ok(lent < 60, lent + ' of 800 stars also fit a friend with another grade');
+  const q = t.questions[2], again = FF.unpack(FF.pack(t, LZ), LZ).questions[2];                 // the teacher's copy and the student's copy
+  for (const pick of [0, 17, 400, 799]) assert.deepEqual(FF.oneMore(t.id, q, Sums, pick), FF.oneMore(t.id, again, Sums, pick));
+  assert.ok(FF.newPick() >= 0 && FF.newPick() < 800);
+});
+test('made-up signs after a star almost never pass', () => {
+  const S = FF.SIGNS; let pass = 0;
+  for (const a of S) for (const b of S) for (const c of S) if (FF.readStar('example', 'N8H8', a + b + c) != null) pass++;
+  assert.equal(pass, 800);                                                                        // of 24,389, so about 1 in 30
+  assert.equal(FF.readStar('example', 'N8H8', '7K'), null);
+  assert.equal(FF.readStar('example', 'N8H8', ''), null);
+});

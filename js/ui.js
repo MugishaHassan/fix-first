@@ -46,10 +46,11 @@
      Calls finish({kind, why, tries}). kind is 'done', 'fixed' if there was no second question, or 'help' if it stays hard. Nobody is ever locked out. */
   let serial = 0;
   /* how.asks: the student first says what they wrote, so the comment fits. how.oneTap: ready sentences at once, as in the friends' test.
-     how.unmarked: a mistake the student found after the grade opened, so there is no red comment on the paper. */
+     how.unmarked: a mistake the student found after the grade opened, so there is no red comment on the paper.
+     how.pick: which new question to ask, so the signs after the star can be checked later. */
   function fixer(cardId, q, finish, memo, how = {}) {
     const box = el('div', { class: 'fix' });
-    const twin = FF.oneMore(cardId, q, window.Sums);
+    const twin = FF.oneMore(cardId, q, window.Sums, how.pick);
     let why = '', tries = 0, wrote, red = Boolean(q.comment) && !how.unmarked;
     const tidy = (text) => String(text || '').toLowerCase().replace(/[\s$\u20ac\u00a3]/g, '');
     // $30 on the paper and 30 on the phone are the same answer, so that is no new try.
@@ -189,7 +190,7 @@
   }
 
   /* What the student writes on the paper, in words the teacher can read without looking anything up. */
-  const paperLine = (r) => ({ done: '\u2605 ', fixed: '\u2713 ', help: '\u2606 ' })[r.kind] + (r.why || '');
+  const paperLine = (r) => ({ done: '\u2605 ', fixed: '\u2713 ', help: '\u2606 ' })[r.kind] + (r.star ? r.star + ': ' : '') + (r.why || '');
 
   async function copy(text, button) {
     const old = button.textContent;

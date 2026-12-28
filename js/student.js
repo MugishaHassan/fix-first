@@ -61,8 +61,10 @@
   }
 
   function fix(d, past = {}) {
+    if (past.line) return onPaper(d, past.line);
     keepPlace(d.code, past);
-    const q = test.questions[d.question - 1], work = fixer(test.id, q, (r) => reveal(d, r), { past, save: (p) => keepPlace(d.code, p) }, { asks: true });
+    const q = test.questions[d.question - 1], pick = FF.newPick();
+    const work = fixer(test.id, q, (r) => onPaper(d, r.kind === 'help' ? r : { ...r, star: FF.star(test.id, d.code, pick) }), { past, save: (p) => keepPlace(d.code, p) }, { asks: true, pick });
     show(
       el('h1', {}, 'Fix question ' + d.question + ' first'),
       el('p', {}, 'Then your grade opens.'),
@@ -72,6 +74,21 @@
       el('p', { class: 'note' }, 'Stuck? Ask a friend or your teacher to explain it.'),
       el('p', {}, el('button', { class: 'btn plain small', type: 'button', onclick: askCode }, 'Type a different code')));
     if (work.first) work.first.focus({ preventScroll: true });
+  }
+
+  /* The line goes on the paper while the grade is still closed. Once the grade is open, it's easy to forget. */
+  function onPaper(d, r) {
+    keepPlace(d.code, { line: r });
+    const go = el('button', { class: 'btn', type: 'button', onclick: () => reveal(d, r) }, 'It\u2019s on my paper. Open my grade');
+    show(
+      el('h1', {}, r.kind === 'help' ? 'Write this on your paper' : 'Right. Write this on your paper'),
+      el('div', { class: 'sheet stack' },
+        el('p', {}, 'Beside question ' + d.question + ':'),
+        el('p', { class: 'blue', style: 'font-size:2rem' }, paperLine(r)),
+        el('p', {}, r.kind === 'help' ? 'An open star means you\u2019re still working on it, so your teacher knows to help.'
+          : r.kind === 'done' ? 'A filled star means you fixed it and got another one right. Your teacher can check its three signs.' : 'The tick means you fixed it. Your teacher can check its three signs.'),
+        el('p', {}, go)));
+    go.focus({ preventScroll: true });
   }
 
   /* ---- one from last time: only on the student's own phone, and only if they asked for it ---- */
@@ -147,9 +164,8 @@
       el('h1', {}, !r ? (d.mark === test.total ? 'Nothing to fix. Here is your grade.' : 'Here is your grade') : help ? 'Here is your grade' : 'Fixed. Here is your grade.'),
       el('div', { class: 'sheet stack' },
         el('div', { class: 'test-head' }, el('p', { class: 'big' }, test.title), circle.box),
-        r ? el('p', {}, 'Write this on your paper, beside question ' + d.question + ':') : '',
-        r ? el('p', { class: 'blue', style: 'font-size:2rem' }, paperLine(r)) : '',
-        r ? el('p', {}, help ? 'An open star means you\u2019re still working on it, and your teacher will know to help. You can type your code again and have another go.' : r.kind === 'done' ? 'A filled star means you fixed it and got another one right.' : 'The tick means you fixed it.') : '',
+        r ? el('p', {}, 'On your paper: ', el('span', { class: 'blue' }, paperLine(r))) : '',
+        help ? el('p', {}, 'You can type your code again and have another go.') : '',
         search ? more : ''),
       el('p', { class: 'actions' }, el('button', { class: search ? 'btn plain' : 'btn', type: 'button', onclick: askCode }, 'Next student'),
         r && FF.oneMore(test.id, test.questions[d.question - 1], Sums) ? el('button', { class: 'btn plain', type: 'button', onclick: (e) => keep(test.questions[d.question - 1], e.target) }, 'This is my phone. Test me on this next time') : ''));

@@ -1,36 +1,102 @@
 # Fix First
 
-**Fix one mistake. Then see your grade.**
+**You remember your last grade. What did the teacher write? Fix First puts the grade last: fix one mistake, say what went wrong, do one like it, and it opens.**
 
-![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She corrects one mistake on a phone, and the grade opens. Then she finds the other one.](pictures/6-three-seconds.gif)
+![Your test is back, and you have three seconds. What grade did you get? 8 out of 10. What did your teacher write? “Venus is the hottest. Which one is closest?” Then Amina's test: a code where the grade goes. She fixes one mistake, writes one line on her paper, and the grade opens. Then she finds the other mistake.](pictures/6-three-seconds.gif)
 
-It's easy to look at the grade and skip the comments. Fix First puts the grade last. On each paper, the teacher writes one comment, and four signs from a card of codes instead of the grade. The student types the code, corrects one mistake, says what went wrong in their own words, does one like it, and then the grade opens. It also works with only a blackboard.
+**You get three seconds with a marked test. Do you catch the grade? And the comment?** [Turn it over yourself](https://mugishahassan.github.io/fix-first/), or try it on a friend. The grade is hard to miss. The comment is easy to miss. That's the problem.
 
-It is a plain website: no accounts, no names, no server. After the first visit it works without internet.
+## The problem
 
-**Try it: https://mugishahassan.github.io/fix-first/** Turn over a marked test for three seconds, then correct question 3 on Amina's. It takes about a minute. Or [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (73 seconds, no sound).
+You get a test back. You look at the number. You put the paper in your bag.
 
-![Three phone screens. One: the student has typed what they wrote, $30, so the page shows the comment for that mistake. Two: the student says what went wrong in their own words. Three: a new question like it.](pictures/2-three-small-steps.png)
+The comment was the part that could help you. But there are signs that the grade gets in the way.
 
-Each test has its own card of codes. The teacher finds the grade, goes across to the mistake worth fixing, and writes that code on the paper.
+- When university students could see their grade online without opening the comments, [42% of the comments were never opened](https://doi.org/10.1111/bjet.12752). When the grade was inside the comments, it was 17%.
+- In a classic study of twelve fifth and sixth grade classes, [interest and performance were highest](https://doi.org/10.1111/j.2044-8279.1988.tb00874.x) after comments alone. Comments with a grade did about as badly as a grade by itself.
 
-![On the paper: one comment, and the code N8H8 where the grade goes. The code comes from the card for this test.](pictures/4-one-card-for-the-teacher.png)
+Schools still need grades. **So what if the grade came last?**
 
-## No phones? A blackboard is enough
+## How it works
 
-The teacher writes a number from a list where the grade goes: the answer to a new question plus 11 times the grade. For Amina that's 56 + 66 = 122. The new question is on the board: *An $80 bag is 30% off. What do you pay?*
+Question 3 on Amina's test: *A $50 bag is 20% off. What do you pay?* She wrote $30. Her teacher marks that one mistake and writes, "You took off $20. Take off 20%." Where the grade goes, the teacher writes a code: **N8H8**.
 
-She corrects her mistake, writes what went wrong, and does the new question. She takes her answer away from the number, 122 − 56 = 66, and two matching digits are her grade: 6. If she makes the old mistake, 72 is left, so she looks again. At the end of the lesson the answers go on the board, so everyone gets their grade.
+Amina opens the test's link on any phone and types the code. It opens question 3, not her grade.
 
-![On the board: an $80 bag is 30% off, what do you pay? On the paper: 122. 122 minus 56 leaves 66, two matching digits, so the grade is 6. With the old mistake, 122 minus 50 leaves 72.](pictures/5-no-phones-needed.png)
+![Three phone screens. One: she has typed that she wrote $30, so the page shows the comment for that mistake, and she corrects it to 40. Two: she says what went wrong in her own words. Three: an $80 bag is 30% off, and she types 56.](pictures/2-three-small-steps.png)
 
-`js/board.js` makes the board and the teacher's list for any test with number answers. Steps of 11 notice every single wrong digit, every pair of neighbouring digits swapped, and every slip of 1 to 10. In 6,000 lines for the board, the usual mistake never left a grade either (`node tests/measure.js board`). Another wrong answer can still leave something that looks like a grade, about 1 time in 11.
+1. **She corrects it.** She types her old answer first, so the page knows which mistake it was.
+2. **She says what went wrong,** in her own words or starting from an idea on the page. Across [64 research reports](https://doi.org/10.1007/s10648-018-9434-x), people who were asked to explain things to themselves learned more on average.
+3. **She does one like it,** with new numbers, so a friend can't just pass on the old answer.
+4. **She writes one line on her paper:** ★ 7LM: I thought 20% means $20.
 
-The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9, and a sensible guess at the price still leaves 5, 6 and 7. For a test out of 10, at least 4 grades are always possible. When an answer is too short to hide a grade, the board gets two or three new questions for it. Two students with the same question can still compare their numbers and see who did better.
+Now her grade opens: 6 out of 10.
 
-## Where it stands
+![Three phone screens. One: the line to write on the paper, a star, the signs 7LM and “I thought 20% means $20”. Two: the grade opens, 6 out of 10. Three: the teacher types N8H8 7LM, and the page says the star is real and shows the $80 bag question.](pictures/3-then-the-grade-opens.png)
 
-No school has used it yet. A small test with adults runs until December 28, 2026. Its rules are in [TEST-PLAN.md](TEST-PLAN.md), written before any invitation was sent.
+**The star can be checked.** The signs 7LM belong to her code and her new question. If a teacher doubts a star, the page shows which question the student solved. [Check Amina's star](https://mugishahassan.github.io/fix-first/teacher.html#star=N8H87LM).
+
+**Nobody is locked out.** After two different tries, a stuck student can say what is hard, and the grade opens anyway. That star stays open (☆), so the teacher knows whom to help first.
+
+**Then she finds her other mistake.** She types the rest of her answers, and the page shows which one isn't right. This comes after the grade on purpose. Otherwise the students with the most mistakes would wait the longest.
+
+[Correct Amina's test yourself](https://mugishahassan.github.io/fix-first/#demo) in a minute, [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (79 seconds, no sound), or [read the code](https://github.com/MugishaHassan/fix-first).
+
+## No phones in class? Use the blackboard
+
+By early 2026, [58% of the world's education systems](https://unesdoc.unesco.org/ark:/48223/pf0000399897) restricted phones in schools. So instead of a code, the teacher can write a number, **122**, and put a new question on the board.
+
+![On the board: an $80 bag is 30% off, what do you pay? On Amina's paper: 122. She takes her answer away, 122 minus 56, and 66 is left. Two matching digits, so her grade is 6. With the old mistake, 122 minus 50 leaves 72.](pictures/5-no-phones-needed.png)
+
+Amina's new question is an $80 bag at 30% off. She gets 56 and takes it away on her paper: 122 − 56 = **66**. Two matching digits, so her grade is 6. If she takes off $30 instead, she gets 50, and 72 is left. The digits don't match, so she looks again.
+
+The teacher's page writes the new questions and the list of numbers. At the end of the lesson the answers go up, so everyone gets their grade. [See the board for Amina's test](https://mugishahassan.github.io/fix-first/teacher.html#board-part).
+
+## What it asks of the teacher
+
+![Each paper gets one comment and one code. The code comes from a printed card: find the grade, 6, go across to question 3, and copy N8H8. The next test gets a new card.](pictures/4-one-card-for-the-teacher.png)
+
+- **For each test:** paste the questions. The page works out plain calculations like 48 − 19, and suggests a comment for the usual mistake. For a question in words, type the answer. Then print the card of codes.
+- **For each paper:** write one comment and copy one code. Keep the points in your mark book, because students could add them up. A paper with nothing to fix gets a code that opens the grade at once.
+- **Afterwards:** walk round and read the lines, open stars first. The page or the board has already checked the answers.
+
+In Uganda, where I live, government secondary schools have [75 students for every classroom](https://www.education.go.ug/wp-content/uploads/2026/01/UGANDAS-EDUCATION-STATISTICAL-ABSTRACT_2025.pdf). That's why Fix First asks for one good comment on each paper. It needs no accounts and no names, and after the first visit it works without internet.
+
+## What is different
+
+Some teachers already hold grades back for a day, or ask for corrections. But a day's wait doesn't make anyone correct a mistake, and corrections need marking again. Here the grade waits until the student has corrected the mistake or really tried twice, and the answer is checked at once.
+
+The closest idea I found is [a master's course in Glasgow](https://doi.org/10.1080/02602938.2015.1030588), where students wrote about their feedback and one year's grades were held back too. I searched for one day, so I don't claim to be first.
+
+## Does it work?
+
+**I don't know yet if students learn more.** [A different Scottish study, from 2021,](https://doi.org/10.1177/1475725721999958) comes closest to an answer. One year's students got their comments first and their grades later, and their next report rose by 1.4 points on a 23-point scale. The year before got both together, with no such rise. Those were different students, at a university, so it's a hint, not proof.
+
+**So far, one student has corrected a test with it,** on December 28, in the first year of secondary school. They had left one question empty on paper. On the page they got it right, and then a new one like it, both on the first try, in about two minutes. Asked about next time, they didn't mind whether they fix first or see their grade at once. A teacher I showed it to liked it. Before that, about five friends, aged 17 to 23, tried an earlier version of the example, and none of them got stuck.
+
+**A small test with adults was still open when I sent this in,** so it has no result here yet. Half see their grade at once, and half fix a mistake first. I wrote [the rules](TEST-PLAN.md) before the first invitation. Only the second half gets practice, so even a win can't show that waiting for the grade is what helped.
+
+**That needs a school pilot:** two teachers, two classes each, one term. Every class corrects one mistake and does a new question. In one class the grade waits for that, in the other it doesn't, and after the first test they swap. I'll change Fix First or stop if:
+
+- the same mistakes come back on the next test as often as in the class that got grades at once
+- marking takes over 15 seconds a paper more than usual
+- over 3 papers in 10 come back with an open star
+- more students say that getting the test back felt worse than say it felt better
+
+## What it can't do
+
+- It checks numbers, fractions and short words, not essays.
+- Students with the same code have the same grade, so the first to finish could tell the others. Printing two codes for each grade makes that rarer.
+- A friend with the same code can lend a star, but then two papers show the same signs. Made-up signs pass about 1 time in 30.
+- On the board, a friend can pass on the answer, and two students with the same question can see who did better. About 1 wrong answer in 11 also leaves matching digits, so a guess can show a wrong grade.
+- No school has used it yet, and I haven't timed a real teacher.
+
+Built with JavaScript, HTML and CSS, lz-string, qrcode-generator, and the typefaces Andika, Caveat and Patrick Hand.
+
+<!-- Below this line: how it is made. The text above is the same as in the contest entry. -->
+---
+
+# For people who read the code
 
 ## Run it on your own computer
 
@@ -56,9 +122,17 @@ Four signs hold a grade, the question to fix and a check, mixed up with a key fr
 
 The right answers are stored scrambled in the class link. This stops a quick look. It would not stop a programmer.
 
+Three more signs follow the star on the paper. They hold which of 800 new questions the student got, and a check that fits only that code on that test. So the teacher's page can show the question again, without a server. Of all possible signs, 1 in 30 passes. `FF.star` and `FF.readStar` in `js/core.js` do this.
+
 `js/sums.js` works out plain calculations and simple equations, and writes new ones with new numbers. For a question in words, the teacher types the answer, and it looks for the calculation behind it. The teacher confirms. It never guesses an answer from words.
 
 It also knows 14 usual mistakes, like taking the small digit from the big one. It suggests a comment for them, shows that comment only to students who made the mistake, tells a student who makes it again, and never uses a new question where the usual mistake would give the right answer. After two different tries it works out a first step, such as 503 − 200 = 303 for 503 − 278.
+
+## How the board works
+
+`js/board.js` makes the board and the teacher's list for any test with number answers. Steps of 11 notice every single wrong digit, every pair of neighbouring digits swapped, and every slip of 1 to 10. In 6,000 lines for the board, the usual mistake never left a grade either (`node tests/measure.js board`). Another wrong answer can still leave something that looks like a grade, about 1 time in 11.
+
+The number alone doesn't give the grade away. With 122 on her paper, Amina could have anything from 3 to 9, and a sensible guess at the price still leaves 5, 6 and 7. For a test out of 10, at least 4 grades are always possible. When an answer is too short to hide a grade, the board gets two or three new questions for it. Two students with the same question can still compare their numbers and see who did better.
 
 ## Run the checks
 

@@ -21,7 +21,7 @@
     <ol class="steps three">
       <li><p><b>Each test:</b> paste your questions and check what the page fills in. Print the card of codes, and send the class one link.</p></li>
       <li><p><b>Each paper:</b> mark the mistake most worth fixing and write your comment. Then write four signs from the card where the grade goes, or stick on a printed label. Leave out ticks and points, because students can count them.</p></li>
-      <li><p><b>When they come back:</b> look for open stars (&#9734;) first. Those students are still stuck.</p></li>
+      <li><p><b>When they come back:</b> look for open stars (&#9734;) first. Those students are still stuck. A filled star has three signs, and you can <a href="#star-check">check them</a>.</p></li>
     </ol>
   </div>
 
@@ -35,7 +35,7 @@
         <div><span class="label">Write this</span><output class="red exact" id="look-code" for="look-mark look-q"></output></div>
       </form>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="h-card"><table class="card"><thead id="card-head"></thead><tbody id="card-body"></tbody></table></div>
-      <p class="print-only">Write a code from the box where the grade goes. On the papers that come back: &#9733; means fixed, &#9734; means still working on it.</p>
+      <p class="print-only">Write a code from the box where the grade goes. On the papers that come back: &#9733; means fixed, and its three signs can be checked on the teacher's page. &#9734; means still working on it.</p>
       <p class="actions no-print"><button class="btn" type="button" id="print">Print the card</button><button class="btn plain" type="button" id="new-card">Make a new card</button></p>
       <p><b class="card-name"></b><span class="no-print">. <span id="card-next"></span> To work on another computer, copy your private link at the bottom. Students can use any phone.</span></p>
       <details class="no-print"><summary>Change the card: half points, two codes in a box, one card for every test</summary><div class="stack">
@@ -81,16 +81,28 @@
       <div class="stack">
         <p>The link holds the questions and comments. It holds no grades, and the right answers are scrambled.</p>
         <p class="actions"><button class="btn" type="button" id="copy-link">Copy the class link</button><a class="btn plain" id="open-link" target="_blank" rel="noopener">See what students see</a></p>
-        <h3>When the papers come back</h3>
-        <p><span class="blue">&#9733; I thought 20% off means $20 off</span><br>A star means the student fixed it, and got another one like it right.</p>
-        <p><span class="blue">&#9734; I misread the question</span><br>An open star means still working on it. These are the students to sit with.</p>
-        <p><span class="blue">&#10003; I rushed</span><br>A tick means corrected, but this question had no second one.</p>
       </div>
       <div class="stack"><p>Or let them scan this from the board.</p><div class="qr" id="qr"></div></div>
     </div>
   </section>
+  <section class="gap no-print stack" id="star-check" aria-labelledby="h-star">
+    <h2 id="h-star">When the papers come back</h2>
+    <div class="two">
+      <div class="stack">
+        <p><span class="blue">&#9734; I misread the question</span><br>An open star means still working on it. These are the students to sit with.</p>
+        <p><span class="blue">&#9733; 7LM: I thought 20% off means $20 off</span><br>A filled star means the student fixed it, and got another one like it right.</p>
+        <p><span class="blue">&#10003; 7LM: I rushed</span><br>A tick means corrected, but this question had no second one.</p>
+      </div>
+      <div class="sheet stack">
+        <p>Not sure about a star? Type the code from the circle and the three signs after the star.</p>
+        <form class="field" id="star-form"><div style="flex:0 1 12rem"><label for="star">Code and star</label><input id="star" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="N8H8 7LM"></div><button class="btn">Check this star</button></form>
+        <p class="say-so" id="star-said" role="status"></p>
+        <p class="note">Almost every star has different signs. If two papers show the same three, one is probably a copy.</p>
+      </div>
+    </div>
+  </section>
   <section class="gap stack" id="board-part" aria-labelledby="h-board">
-    <h2 id="h-board">No phones in class? A blackboard is enough</h2>
+    <h2 id="h-board">No phones in class? Use the blackboard</h2>
     <p class="no-print">Instead of a code, write a number from this list. The student corrects the mistake, does a new question from the board, and takes the answer away from the number. What's left is 11 times the grade, like 66 for a 6. After a wrong answer, something else is left.</p>
     <p class="no-print" id="board-said" role="status"></p>
     <div class="two" id="board-both">

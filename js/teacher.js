@@ -145,6 +145,21 @@
     } catch (e) { holder.textContent = 'This test is too long for a square code. Send the link instead.'; }
   }
 
+  /* ---- is this star real? The paper has the code and three signs, and that is all it takes. ---- */
+  function checkStar() {
+    const signs = $('#star').value.toUpperCase().replace(/[^0-9A-Z]/g, ''), said = $('#star-said');
+    if (signs.length !== 7) { said.textContent = 'Type the four signs from the circle, then the three after the star. That\u2019s seven, and you typed ' + signs.length + '.'; return; }
+    const code = signs.slice(0, 4), mine = { test: FF.sealTest(t, Sums), raw: t.questions }, theirs = { test: FF.sealTest(ex, Sums), raw: ex.questions, amina: true };
+    // Amina's code from the home page works here too, as long as it isn't a code of the teacher's own card.
+    const from = [mine, theirs].map((x) => ({ ...x, d: FF.decode(x.test.id, code, FF.limitsOf(x.test)) })).find((x) => x.d.ok);
+    if (!from) { said.textContent = code + ' is not a code for this test. Check the four signs, and that this is the right test.'; return; }
+    if (!from.d.question) { said.textContent = 'There was nothing to fix on this paper, so it needs no star.'; return; }
+    const pick = FF.readStar(from.test.id, code, signs.slice(4)), q = from.test.questions[from.d.question - 1];
+    if (pick == null) { said.textContent = 'These three signs don\u2019t belong to this code. Check them once more. If they\u2019re right, ask the student to show you the new question.'; return; }
+    const one = FF.oneMore(from.test.id, q, Sums, pick), answer = one && (one.answer || from.raw[from.d.question - 1].twinAnswer);
+    said.replaceChildren(el('b', {}, 'This star is real. '), (from.amina ? 'Amina' : 'The student') + ' fixed question ' + from.d.question + (one ? ' and then got this one right: ' : '. It had no second question.'), one ? el('span', { class: 'todo' }, one.ask) : '', one ? ' (' + answer + ')' : '');
+  }
+
   /* ---- the board: for classes without phones ---- */
   const WHY = { words: 'its answer is in words', second: 'it has no second question', trap: 'the usual mistake could still show a grade', short: 'its answer is too short to hide a grade' };
   function drawBoard() {
@@ -154,7 +169,7 @@
     if (!on.length) return;
     const twice = t.total <= 10 && !t.half, eg = t.total > 7 ? 7 : Math.max(1, t.total - 1), grades = []; for (let g = 0; g <= t.total; g += t.half ? 0.5 : 1) grades.push(g);
     $('#board-title').textContent = t.title.trim() || 'Your test';
-    $('#board-take').textContent = 'Take your answer away from the red number' + (twice ? '. Two matching digits are your grade: ' + eg * 11 + ' means ' + eg + (t.total === 10 ? ', and 110 means 10.' : '.') : ', and divide what\u2019s left by 11. That\u2019s your grade.');
+    $('#board-take').textContent = 'On your paper, take your answer away from the red number' + (twice ? '. Two matching digits are your grade: ' + eg * 11 + ' means ' + eg + (t.total === 10 ? ', and 110 means 10.' : '.') : ', and divide what\u2019s left by 11. That\u2019s your grade.');
     $('#board-else').textContent = (twice ? 'Something else is left?' : t.half ? 'Not a whole or a half number?' : 'It doesn\u2019t divide evenly?') + ' Then your answer isn\u2019t right yet. Look again.';
     $('#board-lines').replaceChildren(...on.map((l) => el('li', { value: String(l.n) }, l.asks.map((ask) => el('b', {}, ask)), l.note ? el('span', { class: 'check-line' }, l.note) : null)));
     $('#board-head').replaceChildren(el('tr', {}, el('th', { scope: 'col' }, 'Grade'), on.map((l) => el('th', { scope: 'col' }, 'Fix ' + l.n))));
@@ -215,4 +230,10 @@
   $('#look-mark').value = ex.mark;
   drawAll();
   if (t.example) { $('#look-q').value = String(ex.question); look(); }
+  $('#star-form').addEventListener('submit', (e) => { e.preventDefault(); checkStar(); });
+  function fromHome() {                                                         // a link like #star=N8H87LM, from Amina's test
+    const shown = (location.hash.match(/^#star=(\w{7})$/) || [])[1]; if (!shown) return;
+    $('#star').value = shown.slice(0, 4) + ' ' + shown.slice(4); checkStar(); $('#star-check').scrollIntoView({ behavior: 'instant' });
+  }
+  addEventListener('hashchange', fromHome); fromHome();
 })();

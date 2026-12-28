@@ -91,17 +91,25 @@
         return list.append(el('li', {}, el('span', {}, q.ask), wrote, mark));
       }
       const wrote = el('span', { class: 'blue wrote' }, q.wrote);
-      const fix = fixer(ex.id, sealed.questions[i], (r) => {
+      const pick = FF.newPick(), fix = fixer(ex.id, sealed.questions[i], (r) => {
+        const done = r.kind !== 'help', star = done && FF.star(ex.id, code, pick);
+        const open = button('Now open her grade', () => {
+          circle.open(grade); open.remove();
+          fix.box.append(...[
+            el('p', { role: 'status' }, 'Amina got ' + grade + '.'),
+            done && el('p', {}, 'Is the star real? Her teacher can ', el('a', { href: 'teacher.html#star=' + code + star }, 'check the three signs'), '.'),
+            hunt(rows),
+            button('Start again', draw, ' plain small')].filter(Boolean));
+          if (circle.box.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' });
+        });
         wrote.classList.add('old');
-        circle.open(grade);
         fix.box.append(
-          el('p', { role: 'status' }, 'Amina got ' + grade + '. Beside question 3 she writes:'),
-          el('p', { class: 'blue' }, paperLine(r)),
-          el('p', {}, r.kind === 'done' ? 'A filled star means fixed, and her teacher can read what she was thinking.' : 'An open star means she is still working on it, so her teacher knows to help.'),
-          hunt(rows),
-          button('Start again', draw, ' plain small'));
-        if (circle.box.getBoundingClientRect().top < 0) sheet.scrollIntoView({ block: 'start' });
-      });
+          el('p', { role: 'status' }, 'First she writes this on her paper:'),
+          el('p', { class: 'blue' }, paperLine({ ...r, star })),
+          el('p', {}, done ? 'A filled star means fixed, and her teacher can read what she was thinking.' : 'An open star means she is still working on it, so her teacher knows to help.'),
+          open);
+        open.focus({ preventScroll: true });
+      }, null, { pick });
       fix.box.prepend(el('p', { class: 'red' }, q.comment));
       list.append(el('li', {}, el('span', {}, el('span', { class: 'todo' }, q.ask)), wrote, cross(), fix.box));
     });

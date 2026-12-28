@@ -97,6 +97,7 @@ input.answer { font: 400 1.7rem/1.1 "Patrick Hand", cursive; color: var(--blue);
 
 /* ---- plain sections ---- */
 .two { display: grid; gap: 2rem 3.5rem; }
+.two > * { min-width: 0; }   /* a wide table scrolls inside its box, and the page stays as wide as the phone */
 .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.5rem; }
 .steps { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 1.25rem 2.5rem; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; }
