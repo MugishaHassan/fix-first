@@ -236,7 +236,7 @@
   const nameOf = (b) => (b.frac ? b.a + '/' + b.b : String(b.whole / 10 ** b.part));
 
   /* New numbers for a sum, with an answer of the same kind. A number used twice changes the same way both times. */
-  function shuffle(bits, seed, keep, near) {
+  function shuffle(bits, seed, keep, near, loose) {
     const was = work(bits); if (!was) return null;
     const roll = dice(seed), frac = bits.some((b) => b.frac), d = places(was), kin = family(bits), hard = hardPart(bits), old = write(bits);
     for (let tries = 0; tries < 4000; tries++) {
@@ -247,11 +247,12 @@
         return swaps.get(name);
       });
       // Every number changes, so a hint for the old question can't give this one away.
-      if (tries < 3000 && [...swaps].some(([name, b]) => nameOf(b) === name && !(keep && keep.has(name)) && (b.frac || !isTen(b.whole)))) continue;
+      if (!loose && tries < 3000 && [...swaps].some(([name, b]) => nameOf(b) === name && !(keep && keep.has(name)) && (b.frac || !isTen(b.whole)))) continue;
       const r = work(next);
       if (!r || Math.sign(r.p) !== Math.sign(was.p) || (r.p === was.p && r.q === was.q)) continue;
       if (next.some((b) => b.frac && gcd(b.a, b.b) !== 1) || family(next) !== kin || hardPart(next) !== hard) continue;
-      if (new Set([...swaps.values()].map(nameOf)).size !== swaps.size) continue;
+      const twins = new Set([...swaps.values()].map(nameOf)).size !== swaps.size;
+      if (twins && (!loose || next.some((b) => b.kind === 'op' && (b.op === '/' || b.op === '-')))) continue;   // 0.4 \u00f7 0.4 is no practice
       if (frac ? r.q > 60 || (was.q !== 1) !== (r.q !== 1) : places(r) < 0 || places(r) > d) continue;
       if (!frac && was.q === 1 && Math.abs(r.p) > Math.max(20, Math.abs(was.p) * 3)) continue;
       if (!frac && r.q === 1 && was.q === 1 && String(Math.abs(r.p)).length < String(Math.abs(was.p)).length) continue;   // 17 \u00d7 6 must not turn into 23 \u00d7 3
@@ -262,10 +263,16 @@
 
   /* One like it, for a plain sum. Returns {ask, answer} or null. */
   const trapOf = (ask, sum) => { const s = slip(ask, sum); return s ? s.kind : ''; };
-  function another(text, seed) {
-    const bits = read(text), trap = bits && trapOf(text);
+  /* 0.3 \u00d7 0.2 has almost no new version if both numbers must change. wide lets one stay, but only for sums like that. */
+  const scarce = new Map();
+  function isScarce(text) {
+    if (!scarce.has(text)) { const seen = new Set(); for (let i = 1; i <= 24; i++) seen.add((another(text, i * 104729) || {}).ask); scarce.set(text, seen.size < 4); }
+    return scarce.get(text);
+  }
+  function another(text, seed, wide) {
+    const bits = read(text), trap = bits && trapOf(text), loose = Boolean(wide && bits && isScarce(text));
     for (let go = 0; bits && go < 40; go++) {
-      const n = shuffle(bits, seed + go * 7919); if (!n) return null;
+      const n = shuffle(bits, seed + go * 7919, null, false, loose); if (!n) return null;
       const ask = write(n.bits); if (trapOf(ask) === trap) return { ask, answer: n.answer, sum: '' };
     }
     return null;
@@ -350,6 +357,14 @@
     const t = top(y); return y < 10 || t === y || (op === '-' && y > x) ? '' : line(x, t, op === '-' ? x - t : x + t);
   }
 
+  /* The results on the way: 50 \u2212 50 \u00d7 20 \u00f7 100 goes through 1000 and 10. A student who writes 10 stopped too early. */
+  function onTheWay(text) {
+    const bits = read(text), nums = [], all = []; if (!bits) return [];
+    const frac = bits.some((b) => b.frac);
+    inOrder(bits, (b) => nums.push(valueOf(b)), (op) => { const b = nums.pop(), a = nums.pop(), r = a && b ? OPS[op](a, b) : null; nums.push(r); all.push(r ? say(r, frac) : ''); });
+    const last = all.pop(); return all.filter((x) => x && x !== last);
+  }
+
   /* The first step, worked out: "7 \u00d7 8 = 56". It helps a stuck student, and never gives the answer. */
   function firstStep(text) {
     const part = String(text).trim().match(/^(?:(?:what is|work out|calculate|find)\s+)?(\d*\.?\d+)\s*%\s*of\s+([$\u20ac\u00a3]?)(\d*\.?\d+)\s*\??$/i);
@@ -365,6 +380,6 @@
     return first;
   }
 
-  const api = { steps, firstStep, solve, another, story, equation, slip, find };
+  const api = { steps, firstStep, onTheWay, solve, another, story, equation, slip, find };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Sums = api;
 })(typeof window !== 'undefined' ? window : globalThis);

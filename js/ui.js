@@ -66,6 +66,10 @@
       return s && s.wrong && (rounded || FF.isRight(cardId, FF.sealAnswers(cardId, s.wrong), text)) ? 'It looks like you ' + s.idea.slice(2).replace(/\bI\b/g, 'you') + '. ' : '';
     }
 
+    /* 10 for the $50 bag: that is what comes off, so the student stopped one step too early. */
+    const halfway = (second, text) => how.pick != null && window.Sums && Sums.onTheWay(second ? twin.sum || twin.ask : q.sum || q.ask).some((m) => FF.isRight(cardId, FF.sealAnswers(cardId, m), text))
+      ? 'That\u2019s one step on the way. What does the question ask for? ' : '';
+
     function answerBox(second) {
       const id = 'answer-' + (++serial);
       const answer = el('input', { class: 'answer', id, autocomplete: 'off', enterkeyhint: 'done', maxlength: '40' });
@@ -89,7 +93,7 @@
         if (again || tried.has(given)) { said.textContent = again ? 'That\u2019s what you wrote before. Try something else.' : 'You already tried that one. Try something else.'; answer.select(); return; }
         tried.add(given); here++; tries++; remember({ [part]: [...tried], tries });
         if (here === 2) way.hidden = false;
-        const old = oldWay(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
+        const old = oldWay(second, answer.value) || halfway(second, answer.value), first = window.Sums ? Sums.firstStep(second ? twin.ask : q.ask) : '';
         const tight = (s) => String(s || '').replace(/\s/g, ''), sum = tight(q.sum) === tight(q.ask) ? '' : q.sum;   // the question itself is no help
         said.textContent = here < 2 ? (old || 'Not yet. ') + (second ? 'It works the same way as the one you just fixed.' : red ? 'Read the red comment again.' : 'Try once more.') + (how.asks ? ' If you\u2019re still stuck after one more try, your grade opens anyway.' : '')
           : old + (q.help ? (second ? 'The one you fixed went like this: ' : 'Here is how: ') + q.help : sum ? (second ? 'For the one you fixed, the calculation was ' : 'Try this calculation: ') + sum + '.' : first ? 'Start like this: ' + first + '.' : 'Still not right. Ask a friend or your teacher to show you how.');
@@ -99,7 +103,7 @@
       const way = el('p', { hidden: true }, el('button', { class: 'btn plain small', type: 'button', onclick: () => {
         settle(cross()); way.remove();
         // One tap, so the open star on the paper always tells the teacher something.
-        ask(how.unmarked ? 'What is still hard?' : 'What is still hard? Then your grade opens.', ['I don\u2019t know how to start', 'I don\u2019t understand the question', 'I know how, but it keeps going wrong'], (text) => finish({ kind: 'help', why: text, tries }));
+        ask(how.unmarked ? 'What is still hard?' : 'What is still hard? Then your grade opens.', ['I don\u2019t know how to start', 'I don\u2019t understand the question', 'I know how, but it keeps going wrong'], (text) => finish({ kind: 'help', why: text, tries, tried: how.pick != null ? [...tried].slice(-2) : [] }));
       } }, how.unmarked ? 'I\u2019m still stuck' : 'I\u2019m still stuck. Open my grade'));
       if (here >= 2) way.hidden = false;
       box.append(form, said, way);
@@ -122,10 +126,10 @@
     }
     /* The teacher typed the comment for the usual mistake. Only a student who made that one gets it. */
     function reply() {
-      const usual = window.Sums && Sums.slip(q.ask, q.sum), mine = wrote && oldWay(false, wrote), fits = Boolean(q.comment && (mine || !usual));
+      const usual = window.Sums && Sums.slip(q.ask, q.sum), mine = wrote && oldWay(false, wrote), half = wrote && !mine && halfway(false, wrote), fits = Boolean(q.comment && !half && (mine || !usual));
       red = red || fits;
       if (wrote) box.append(el('p', {}, 'You wrote ', el('s', { class: 'blue' }, wrote)));
-      box.append(fits ? el('p', { class: 'red' }, q.comment) : mine ? el('p', { class: 'red' }, mine.trim())
+      box.append(fits ? el('p', { class: 'red' }, q.comment) : mine || half ? el('p', { class: 'red' }, (mine || half).trim())
         : el('p', {}, how.unmarked ? 'Go through it again, one step at a time.' : 'Read the red comment on your paper. Then try again.'));
     }
 
@@ -190,7 +194,7 @@
   }
 
   /* What the student writes on the paper, in words the teacher can read without looking anything up. */
-  const paperLine = (r) => ({ done: '\u2605 ', fixed: '\u2713 ', help: '\u2606 ' })[r.kind] + (r.star ? r.star + ': ' : '') + (r.why || '');
+  const paperLine = (r) => ({ done: '\u2605 ', fixed: '\u2713 ', help: '\u2606 ' })[r.kind] + (r.star ? r.star + ': ' : r.tried && r.tried.length ? r.tried.map((s) => s.slice(0, 12)).join(', ') + ': ' : '') + (r.why || '');
 
   async function copy(text, button) {
     const old = button.textContent;

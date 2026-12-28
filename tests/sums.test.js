@@ -115,3 +115,17 @@ test('a sum with one step gets a way in, and it never gives the answer', () => {
   }
   assert.ok(seen > 1000, 'only ' + seen);
 });
+
+test('a sum with few new versions gets a wider choice, but only where a star can be checked', () => {
+  for (const ask of ['0.3 \u00d7 0.2', '0.6 \u00f7 0.2']) {
+    const strict = new Set(), wide = new Set(), old = Sums.solve(ask);
+    for (let i = 0; i < 200; i++) { strict.add(Sums.another(ask, i * 7907).ask); const n = Sums.another(ask, i * 7907, true); wide.add(n.ask); assert.notEqual(n.ask, ask); assert.notEqual(n.answer, old); const s = Sums.slip(n.ask); if (s) assert.notEqual(s.wrong, n.answer); }
+    assert.equal(strict.size, 1); assert.ok(wide.size >= 4, ask + ' has ' + [...wide]);
+  }
+  for (let i = 0; i < 50; i++) assert.deepEqual(Sums.another('48 \u2212 19', i, true), Sums.another('48 \u2212 19', i));
+});
+test('results on the way to the answer are known, and the answer is not one of them', () => {
+  assert.deepEqual(Sums.onTheWay('50 \u2212 50 \u00d7 20 \u00f7 100'), ['1000', '10']);
+  assert.deepEqual(Sums.onTheWay('48 \u2212 19'), []);
+  assert.deepEqual(Sums.onTheWay('not a sum'), []);
+});

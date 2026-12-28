@@ -233,7 +233,7 @@
      With a pick, the same pick always gives the same question. That is how a star can be checked. */
   function oneMore(cardId, q, Sums, pick) {
     const seed = pick == null ? chance() : hash('pick' + pick, keyOf(cardId))[0];
-    const n = Sums && (q.auto ? Sums.another(q.ask, seed) : q.sum ? Sums.story(q.ask, q.sum, seed) : null);
+    const n = Sums && (q.auto ? Sums.another(q.ask, seed, pick != null) : q.sum ? Sums.story(q.ask, q.sum, seed) : null);
     return n ? { ask: n.ask, sealed: sealAnswers(cardId, n.answer), sum: n.sum, answer: n.answer } : q.twin ? { ask: q.twin, sealed: q.twinSealed } : null;
   }
 

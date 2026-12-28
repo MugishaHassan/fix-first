@@ -85,7 +85,7 @@
       el('div', { class: 'sheet stack' },
         el('p', {}, 'Beside question ' + d.question + ':'),
         el('p', { class: 'blue', style: 'font-size:2rem' }, paperLine(r)),
-        el('p', {}, r.kind === 'help' ? 'An open star means you\u2019re still working on it, so your teacher knows to help.'
+        el('p', {}, r.kind === 'help' ? 'An open star means you\u2019re still working on it. Your two tries show your teacher where it goes wrong.'
           : r.kind === 'done' ? 'A filled star means you fixed it and got another one right. Your teacher can check its three signs.' : 'The tick means you fixed it. Your teacher can check its three signs.'),
         el('p', {}, go)));
     go.focus({ preventScroll: true });
