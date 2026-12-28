@@ -40,7 +40,7 @@ Now her grade opens: 6 out of 10.
 
 **Then she finds her other mistake.** She types the rest of her answers, and the page shows which one isn't right. This comes after the grade on purpose. Otherwise the students with the most mistakes would wait the longest.
 
-[Correct Amina's test yourself](https://mugishahassan.github.io/fix-first/#demo) in a minute, [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (100 seconds), or [read the code](https://github.com/MugishaHassan/fix-first).
+[Correct Amina's test yourself](https://mugishahassan.github.io/fix-first/#demo) in a minute, [watch the film](https://mugishahassan.github.io/fix-first/film/fix-first-demo.mp4) (93 seconds), or [read the code](https://github.com/MugishaHassan/fix-first).
 
 ## No phones in class? Use the blackboard
 
@@ -156,4 +156,4 @@ The last three print the numbers in the write-up: wrongly copied codes, practice
 
 ## Thanks
 
-[lz-string](https://github.com/pieroxy/lz-string) and [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Typefaces Andika, Caveat and Patrick Hand (SIL Open Font License 1.1). Their notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
+[lz-string](https://github.com/pieroxy/lz-string) and [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Typefaces Andika, Caveat and Patrick Hand (SIL Open Font License 1.1). The voice in the film is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Their notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
